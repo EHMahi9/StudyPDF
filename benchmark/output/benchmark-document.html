@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyPDF Benchmark Document</title>
+  <style>
+    @font-face {
+      font-family: 'AnekBangla';
+      src: url('../fonts/AnekBangla.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 18mm 16mm 20mm 16mm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'AnekBangla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 10pt;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .document-header {
+      font-size: 8pt;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    h1 {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 12px 0;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 18px 0 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11pt;
+      font-weight: 600;
+      color: #334155;
+      margin: 14px 0 6px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #475569;
+      margin: 10px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    blockquote {
+      margin: 10px 0;
+      padding: 8px 14px;
+      background-color: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      border-radius: 0 4px 4px 0;
+      color: #334155;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+      text-align: left;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 8pt;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    code {
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 8.5pt;
+      background-color: #f1f5f9;
+      color: #b91c1c;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .math-snippet {
+      background: #fdf4ff;
+      border: 1px solid #d946ef;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      margin: 10px 0;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      break-inside: avoid;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      margin: 16px 0;
+    }
+
+    @media print {
+      body {
+        background: transparent;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="document-header">
+    <span>StudyPDF Benchmark Suite</span>
+    <span>Mode: Faithful Document &amp; Study Notes</span>
+  </div>
+
+  <h1>CS 301: Algorithms &amp; Data Structures (স্টাডি নোটস)</h1>
+<h2>1. Bengali Script Fidelity Test (বাংলা লিপি ও যুক্তাক্ষর পরীক্ষা)</h2>
+<p>বাংলা ভাষার জটিল যুক্তবর্ণ এবং স্বরবর্ণের অবস্থান সঠিকভাবে প্রদর্শিত হচ্ছে কিনা তা যাচাই করা অত্যন্ত গুরুত্বপূর্ণ।</p>
+<ul>
+<li><strong>স্বরচিহ্ন ও অবস্থান (Pre-base &amp; Post-base Vowels):</strong> কি (ki), কী (kee), কে (ke), কৈ (koi), কো (ko), কৌ (kou), কৃ (kri).</li>
+<li><strong>কঠিন যুক্তাক্ষর (Complex Conjuncts):</strong> <ul>
+<li>ক্ষ (ক্ষমা, পরীক্ষা, শিক্ষক) [k + ss]</li>
+<li>জ্ঞ (জ্ঞান, বিজ্ঞান, অজ্ঞ) [j + nya]</li>
+<li>ত্ত (উত্তর, সত্ত্ব) [t + t]</li>
+<li>ঙ্ক (অঙ্ক, অঙ্কন) [ng + k]</li>
+<li>ণ্ড (কাণ্ড, খণ্ড) [nn + d]</li>
+<li>ষ্ণ (উষ্ণ, কৃষ্ণ) [ss + nn]</li>
+<li>হ্ম (ব্রাহ্মণ, ব্রহ্মপুত্র) [h + m]</li>
+<li>ক্ত (রক্ত, ভক্তি) [k + t]</li>
+<li>শ্চ (আশ্চর্য, নিশ্চয়) [sh + ch]</li>
+<li>ষ্ঠ (শ্রেষ্ঠ, জ্যেষ্ঠ) [ss + tth]</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>গুরুত্বপূর্ণ পর্যবেক্ষণ (Important Note):</strong> যদি PDF রেন্ডারারে হরফ বিন্যাস ইঞ্জিন (HarfBuzz / OpenType Complex Text Shaping) না থাকে, তবে &#39;বিজ্ঞান&#39; শব্দটি ভেঙে &#39;ব ি জ ্ ঞ া ন&#39; অথবা উল্টো দেখাবে।</p>
+</blockquote>
+<hr>
+<h2>2. Asymptotic Complexity &amp; Analysis (অ্যালগরিদম জটিলতা)</h2>
+<p>Algorithm analysis provides theoretical estimates for the resources needed by an algorithm which solves a specific computational problem.</p>
+<h3>Key Master Theorem Formula</h3>
+<p>Given a recurrence relation:
+<code>T(n) = a * T(n / b) + f(n)</code>
+where <code>a &gt;= 1</code> and <code>b &gt; 1</code>:</p>
+<ol>
+<li>If <code>f(n) = O(n^(log_b(a) - ε))</code>, then <code>T(n) = Θ(n^(log_b(a)))</code>.</li>
+<li>If <code>f(n) = Θ(n^(log_b(a)) * log^k(n))</code>, then <code>T(n) = Θ(n^(log_b(a)) * log^(k+1)(n))</code>.</li>
+<li>If <code>f(n) = Ω(n^(log_b(a) + ε))</code>, then <code>T(n) = Θ(f(n))</code>.</li>
+</ol>
+<p>Mathematical Notation Snippet:
+$$E = mc^2 \quad \text{and} \quad \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}$$</p>
+<hr>
+<h2>3. Comparison of Sorting Algorithms (GFM Table)</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Algorithm</th>
+<th align="center">Best Case</th>
+<th align="center">Average Case</th>
+<th align="center">Worst Case</th>
+<th align="center">Space Complexity</th>
+<th align="center">Stable?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Quicksort</strong></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n^2)</code></td>
+<td align="center"><code>O(\log n)</code></td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="left"><strong>Mergesort</strong></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n)</code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="left"><strong>Heapsort</strong></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(1)</code></td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="left"><strong>Timsort</strong></td>
+<td align="center"><code>O(n)</code></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n \log n)</code></td>
+<td align="center"><code>O(n)</code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="left"><strong>Bubble Sort (বাবল সর্ট)</strong></td>
+<td align="center"><code>O(n)</code></td>
+<td align="center"><code>O(n^2)</code></td>
+<td align="center"><code>O(n^2)</code></td>
+<td align="center"><code>O(1)</code></td>
+<td align="center">Yes</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. Code Block with Long Lines &amp; Syntax Simulation</h2>
+<p>Here is a modern TypeScript implementation demonstrating priority queue scheduling with very long single-line configurations:</p>
+<pre><code class="language-typescript">export class PriorityTaskScheduler&lt;TTaskPayload extends { id: string; priority: number; timestamp: number; metadata?: Record&lt;string, unknown&gt; }&gt; {
+  private readonly taskQueue: Array&lt;TTaskPayload&gt; = [];
+  
+  // This is an exceptionally long comment line intended to test horizontal line wrapping, clipping, and page boundary overflow inside the PDF rendering engine without truncation
+  public enqueueWithAutomaticPreemptionThreshold(task: TTaskPayload, options: { bypassQueueIfHighPriority: boolean; maxQueueRetentionDurationMs: number; errorTelemetryCallback: (error: Error, payload: TTaskPayload) =&gt; void }): boolean {
+    if (task.priority &gt; 9000 &amp;&amp; options.bypassQueueIfHighPriority) {
+      console.log(`[CRITICAL_EMERGENCY] Bypassing scheduler queue for task ID=${task.id} with priority ${task.priority} at timestamp ${task.timestamp}`);
+      return true;
+    }
+    this.taskQueue.push(task);
+    this.taskQueue.sort((a, b) =&gt; b.priority - a.priority || a.timestamp - b.timestamp);
+    return false;
+  }
+}
+</code></pre>
+<hr>
+<h2>5. Multi-Page Extended Study Notes (Pagination &amp; Page-Break Test)</h2>
+<h3>Section 5.1: Graph Theory Fundamentals</h3>
+<p>A graph <code>G = (V, E)</code> consists of a set of vertices <code>V</code> and a set of edges <code>E</code>. Graphs can be directed or undirected, weighted or unweighted, cyclic or acyclic.</p>
+<h4>Depth-First Search (DFS)</h4>
+<ul>
+<li>Traverses as deep as possible before backtracking.</li>
+<li>Time Complexity: <code>O(V + E)</code>.</li>
+<li>Applications: Topological sorting, cycle detection, strongly connected components (Kosaraju / Tarjan).</li>
+</ul>
+<h4>Breadth-First Search (BFS)</h4>
+<ul>
+<li>Explores neighbor vertices level by level.</li>
+<li>Time Complexity: <code>O(V + E)</code>.</li>
+<li>Applications: Shortest path in unweighted graphs, peer-to-peer torrent discovery, web crawlers.</li>
+</ul>
+<h3>Section 5.2: Dynamic Programming Paradigms</h3>
+<p>Dynamic programming solves problems by combining solutions to subproblems, storing results in a lookup table (memoization or tabulation) to avoid recalculating overlapping subproblems.</p>
+<ol>
+<li><strong>Optimal Substructure:</strong> An optimal solution to the problem contains within it optimal solutions to subproblems.</li>
+<li><strong>Overlapping Subproblems:</strong> The space of subproblems is small; a recursive algorithm visits the same subproblems repeatedly.</li>
+</ol>
+<h4>Classic Problems &amp; Recurrences:</h4>
+<ul>
+<li><strong>0/1 Knapsack:</strong> <code>dp[i][w] = max(dp[i-1][w], dp[i-1][w-wt[i]] + val[i])</code></li>
+<li><strong>Longest Common Subsequence (LCS):</strong> <code>dp[i][j] = (X[i] == Y[j]) ? 1 + dp[i-1][j-1] : max(dp[i-1][j], dp[i][j-1])</code></li>
+<li><strong>Matrix Chain Multiplication:</strong> Finding the optimal parenthesization order to minimize scalar multiplications.</li>
+</ul>
+<h3>Section 5.3: Memory Management &amp; Operating System Concurrency</h3>
+<p>Virtual memory abstracts physical storage, providing each process with a contiguous, private address space.</p>
+<ul>
+<li><strong>Paging:</strong> Divides virtual memory into fixed-size pages (typically 4KB) mapped to physical frames via a page table.</li>
+<li><strong>Page Fault Handling:</strong> Trap to OS kernel -&gt; allocate physical frame -&gt; read from swap/disk -&gt; update page table entry -&gt; restart instruction.</li>
+<li><strong>Deadlock Conditions (Coffman Conditions):</strong><ol>
+<li>Mutual Exclusion</li>
+<li>Hold and Wait</li>
+<li>No Preemption</li>
+<li>Circular Wait</li>
+</ol>
+</li>
+</ul>
+<h3>Section 5.4: Review Summary &amp; Exam Checklist</h3>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> Verify asymptotic growth rates (<code>O(1) &lt; O(\log n) &lt; O(n) &lt; O(n \log n) &lt; O(n^2) &lt; O(2^n) &lt; O(n!)</code>)</li>
+<li><input checked="" disabled="" type="checkbox"> Master Theorem case identification</li>
+<li><input checked="" disabled="" type="checkbox"> Bengali language terminology test: উপাত্ত কাঠামো (Data Structure), অ্যালগরিদম (Algorithm), অনুসন্ধান (Search)</li>
+<li><input checked="" disabled="" type="checkbox"> Page margin, header, and footer numbering validation (<code>Page X of Y</code>)</li>
+</ul>
+
+</body>
+</html>

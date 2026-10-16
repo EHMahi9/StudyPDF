@@ -1,0 +1,293 @@
+{
+  "timestamp": "2026-10-16T05:26:28.793Z",
+  "contrastAudit": {
+    "bodyTextOnWhite": {
+      "color": "rgb(15, 23, 42)",
+      "ratio": 17.85,
+      "wcagPassAA": true,
+      "wcagPassAAA": true
+    },
+    "h1HeadingOnWhite": {
+      "color": "rgb(15, 23, 42)",
+      "ratio": 17.85,
+      "wcagPassAA": true,
+      "wcagPassAAA": true
+    },
+    "linksOnWhite": {
+      "color": "rgb(29, 78, 216)",
+      "ratio": 6.7,
+      "wcagPassAA": true,
+      "wcagPassAAA": false
+    },
+    "inlineCodeOnWhite": {
+      "color": "rgb(15, 23, 42)",
+      "ratio": 17.85,
+      "wcagPassAA": true,
+      "wcagPassAAA": true
+    },
+    "blockquoteTextOnCalloutBg": {
+      "color": "rgb(51, 65, 85)",
+      "bg": "rgb(248, 250, 252)",
+      "ratio": 9.9,
+      "wcagPassAA": true,
+      "wcagPassAAA": true
+    },
+    "katexOnMathBlockBg": {
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgb(253, 244, 255)",
+      "ratio": 16.63,
+      "wcagPassAA": true,
+      "wcagPassAAA": true
+    },
+    "appDarkInterfaceIntegrity": {
+      "bodyBg": "rgb(11, 15, 23)",
+      "bodyText": "rgb(248, 250, 252)",
+      "isDarkBg": true,
+      "isLightText": true
+    }
+  },
+  "faithfulModeDetails": {
+    "appInterface": {
+      "body": {
+        "color": "rgb(248, 250, 252)",
+        "backgroundColor": "rgb(11, 15, 23)",
+        "borderBottomColor": "rgb(248, 250, 252)",
+        "borderLeftColor": "rgb(248, 250, 252)",
+        "fontWeight": "400"
+      },
+      "header": {
+        "color": "rgb(248, 250, 252)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(36, 50, 79)",
+        "borderLeftColor": "rgb(248, 250, 252)",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "color": "rgb(248, 250, 252)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(248, 250, 252)",
+        "borderLeftColor": "rgb(248, 250, 252)",
+        "fontWeight": "700"
+      },
+      "editor": {
+        "color": "rgb(248, 250, 252)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(248, 250, 252)",
+        "borderLeftColor": "rgb(248, 250, 252)",
+        "fontWeight": "400"
+      },
+      "previewHeader": {
+        "color": "rgb(248, 250, 252)",
+        "backgroundColor": "rgb(28, 38, 60)",
+        "borderBottomColor": "rgb(36, 50, 79)",
+        "borderLeftColor": "rgb(248, 250, 252)",
+        "fontWeight": "400"
+      }
+    },
+    "documentSheet": {
+      "sheet": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderLeftColor": "rgb(226, 232, 240)",
+        "fontWeight": "400"
+      },
+      "h1": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderLeftColor": "rgb(15, 23, 42)",
+        "fontWeight": "700"
+      },
+      "h2": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderLeftColor": "rgb(15, 23, 42)",
+        "fontWeight": "700"
+      },
+      "h3": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(15, 23, 42)",
+        "borderLeftColor": "rgb(15, 23, 42)",
+        "fontWeight": "700"
+      },
+      "p": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(15, 23, 42)",
+        "borderLeftColor": "rgb(15, 23, 42)",
+        "fontWeight": "400"
+      },
+      "strong": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(15, 23, 42)",
+        "borderLeftColor": "rgb(15, 23, 42)",
+        "fontWeight": "700"
+      },
+      "link": {
+        "color": "rgb(29, 78, 216)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(29, 78, 216)",
+        "borderLeftColor": "rgb(29, 78, 216)",
+        "fontWeight": "500"
+      },
+      "blockquote": {
+        "color": "rgb(51, 65, 85)",
+        "backgroundColor": "rgb(248, 250, 252)",
+        "borderBottomColor": "rgb(241, 245, 249)",
+        "borderLeftColor": "rgb(37, 99, 235)",
+        "fontWeight": "400"
+      },
+      "blockquoteP": {
+        "color": "rgb(51, 65, 85)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(51, 65, 85)",
+        "borderLeftColor": "rgb(51, 65, 85)",
+        "fontWeight": "400"
+      },
+      "th": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(241, 245, 249)",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderLeftColor": "rgb(226, 232, 240)",
+        "fontWeight": "600"
+      },
+      "td": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderLeftColor": "rgb(226, 232, 240)",
+        "fontWeight": "400"
+      },
+      "evenTd": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(248, 250, 252)",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderLeftColor": "rgb(226, 232, 240)",
+        "fontWeight": "400"
+      },
+      "inlineCode": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(241, 245, 249)",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderLeftColor": "rgb(226, 232, 240)",
+        "fontWeight": "600"
+      },
+      "pre": {
+        "color": "rgb(248, 250, 252)",
+        "backgroundColor": "rgb(15, 23, 42)",
+        "borderBottomColor": "rgb(30, 41, 59)",
+        "borderLeftColor": "rgb(30, 41, 59)",
+        "fontWeight": "400"
+      },
+      "preCode": {
+        "color": "rgb(248, 250, 252)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(248, 250, 252)",
+        "borderLeftColor": "rgb(248, 250, 252)",
+        "fontWeight": "400"
+      },
+      "katex": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(15, 23, 42)",
+        "borderLeftColor": "rgb(15, 23, 42)",
+        "fontWeight": "400"
+      },
+      "mathBlock": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(253, 244, 255)",
+        "borderBottomColor": "rgb(240, 171, 252)",
+        "borderLeftColor": "rgb(240, 171, 252)",
+        "fontWeight": "400"
+      },
+      "mathInline": {
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(15, 23, 42)",
+        "borderLeftColor": "rgb(15, 23, 42)",
+        "fontWeight": "400"
+      },
+      "details": null,
+      "summary": null,
+      "sheetHeader": {
+        "color": "rgb(100, 116, 139)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderLeftColor": "rgb(100, 116, 139)",
+        "fontWeight": "400"
+      },
+      "sheetFooter": {
+        "color": "rgb(100, 116, 139)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderBottomColor": "rgb(100, 116, 139)",
+        "borderLeftColor": "rgb(100, 116, 139)",
+        "fontWeight": "400"
+      }
+    }
+  },
+  "studyNotesDetails": {
+    "sheet": {
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "fontWeight": "400"
+    },
+    "h1": {
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontWeight": "700"
+    },
+    "h2": {
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontWeight": "700"
+    },
+    "p": {
+      "color": "rgb(51, 65, 85)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontWeight": "400"
+    },
+    "strong": {
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontWeight": "700"
+    },
+    "calloutBox": {
+      "color": "rgb(51, 65, 85)",
+      "backgroundColor": "rgb(248, 250, 252)",
+      "fontWeight": "400"
+    },
+    "calloutText": {
+      "color": "rgb(51, 65, 85)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontWeight": "400"
+    },
+    "checklistLi": {
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontWeight": "400"
+    },
+    "detailsSummary": {
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontWeight": "600"
+    },
+    "detailsBox": {
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgb(248, 250, 252)",
+      "fontWeight": "400"
+    }
+  },
+  "screenshots": {
+    "faithful": "D:\\Code\\Node\\study-pdf\\benchmark\\verification\\screenshot-faithful-dark-interface.png",
+    "studyNotes": "D:\\Code\\Node\\study-pdf\\benchmark\\verification\\screenshot-notes-dark-interface.png",
+    "a4Simulation": "D:\\Code\\Node\\study-pdf\\benchmark\\verification\\screenshot-a4-simulation-dark-interface.png"
+  },
+  "pdf": {
+    "path": "D:\\Code\\Node\\study-pdf\\benchmark\\verification\\verified-contrast.pdf",
+    "sizeKb": 796.01
+  }
+}

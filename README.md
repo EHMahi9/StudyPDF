@@ -10,23 +10,24 @@ Students frequently turn to ChatGPT for academic explanations, study guides, cod
 
 **StudyPDF** solves this by providing a dedicated, distraction-free student utility that processes raw ChatGPT responses and exports them into publication-quality PDFs with two distinct student-focused modes:
 1. **Faithful PDF**: Exact 1:1 fidelity preserving the original response's wording, sequence, and markdown hierarchy.
-2. **Study Notes**: A restructured revision format that extracts summaries, definitions, and key takeaways for active recall without destroying or altering the underlying factual content.
+2. **Study Notes**: A structured revision format that uses deterministic rule-based heuristics to organize summaries, definitions, and key takeaways for active recall while preserving full access to the source text.
 
 ---
 
 ## Current Status
 
-- **Phase**: `Phase 0: Project Foundation`
-- **Milestone Status**: Complete
-- **Ready For**: `Phase 1: Markdown Parsing & Normalization Engine`
+- **Phase**: `Phase 3: Production PDF Export & Local Storage Integration`
+- **Milestone Status**: Completed & Verified (All 53 tests passing, 0 linter errors)
+- **Next Milestone**: `Phase 4: Desktop Shell (Tauri 2), Polish & PWA Enhancements`
 
-### Phase 0 Accomplishments
-- [x] Initialized standalone Vite + React 19 + TypeScript project.
-- [x] Implemented responsive UI foundation with dual-mode selectors and workspace preview.
-- [x] Verified zero backend, zero authentication, zero external database, and zero AI API requirements (100% client-side execution).
-- [x] Ensured complete decoupling and exclusion from existing repositories (e.g., `mahi-agent-lab`).
-- [x] Documented architecture, roadmap, and specification in `PROJECT_SPEC.md`.
-- [x] Verified build (`tsc -b && vite build`), linting (`oxlint`), and local dev server execution.
+### Phase 3 Accomplishments
+- [x] **ADR-001 Architecture Decision (Option C)**: Approved differentiated export strategy (Web: High-Fidelity Vector Print-to-PDF with interactive guidance UI; Desktop: Native direct-to-file save via custom WebView2 `PrintToPdfAsync` in Phase 4).
+- [x] **Primary Vector PDF Export**: Integrated primary "Save as PDF (Vector)" action utilizing the verified Chromium/WebKit native HarfBuzz paged-media engine, delivering 100% vector typography, Bengali conjuncts, and KaTeX math.
+- [x] **Pre-Export Guidance Modal**: Integrated user-friendly pre-export modal providing 1-step destination guidance ("Save as PDF"), live suggested filename preview (`StudyPDF-[Mode]-[Topic]-[Date].pdf`), and dynamic document title injection.
+- [x] **Fallback Direct Image Export**: Secondary "Download Image PDF" action using dynamic-imported `html2canvas` + `jsPDF` with explicit non-searchable disclaimer for restricted environments.
+- [x] **Storage Abstraction Layer (`REQ-STO`)**: Decoupled `DocumentStorageAdapter` interface with IndexedDB web adapter and resilient in-memory fallback.
+- [x] **Local History & Privacy Drawer**: Slide-over history drawer with configurable 20-document FIFO limit, granular document deletion, and immediate "Clear All Local Data" purge action.
+- [x] **53 Automated Unit and Integration Tests**: 100% passing test suite across storage, export, study notes, normalization, math, and App integration (`npm test`).
 
 ---
 

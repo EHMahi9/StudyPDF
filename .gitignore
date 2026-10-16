@@ -10,10 +10,33 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Node & Build artifacts
 node_modules
 dist
 dist-ssr
 *.local
+
+# Environment & Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+
+# Browser automation & temporary testing profiles
+**/.chrome-temp/
+**/.temp-*/
+.temp*
+
+# Generated Benchmark & Verification Binary/Output Artifacts
+benchmark/fonts/
+benchmark/output/*.pdf
+benchmark/verification/*.pdf
+benchmark/verification/*.png
+benchmark/verification/*.txt
+benchmark/verification/large-report-*.md
+benchmark/verification/large-document-source.md
 
 # Editor directories and files
 .vscode/*

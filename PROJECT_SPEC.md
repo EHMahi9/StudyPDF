@@ -52,46 +52,67 @@ The core differentiator of StudyPDF is its dual export architecture:
 
 ### Mode 2: Study Notes
 
-- **Core Principle**: **Reorganize content for efficient study and revision without destroying or hallucinating the original information.**
+- **Core Principle**: **Reorganize content for efficient revision using deterministic rule-based heuristics while keeping original source accessible.**
 - **Target Use Case**: Exam revision, active recall, flashcard preparation, and high-density review.
 - **Behavior & Rules**:
-  - **Deterministic Extraction**: Extracts structural elements directly from the source markdown without generative hallucinations.
+  - **Deterministic Heuristic Extraction**: Extracts structural elements directly from source markdown without generative AI in the initial release.
   - **Core Takeaways Box**: Elevates initial definitions, conclusions, or bolded key concepts into an executive summary block at the top.
   - **Definitions & Glossary**: Detects `**Term**: Definition` and list patterns to render distinct flashcard-style definition callouts.
   - **Visual Hierarchy & Callouts**: Converts tips, warnings, and notes into distinct visual badges and callout containers.
   - **High-Density Print Layout**: Optimized compact margins, two-column layouts where appropriate (e.g., terms and definitions), and checklist-ready bullet items for exam prep.
-  - **Factual Integrity**: Never invents facts; all sections trace directly to source text blocks.
+  - **Transparent Limitations & Pre-Export Review**: Rather than claiming absolute 100% factual fidelity, the interface clearly discloses heuristic extraction boundaries, preserves the complete original source, provides an editable review space before export, and validates extraction against representative student test suites.
 
 ---
 
 ## 4. Input & Processing Pipeline
 
-1. **Input Stage**: Multi-line paste area supporting raw text, formatted text, and Markdown (common ChatGPT output format).
+1. **Input Stage**: Multi-line paste area supporting user-initiated paste of raw text, formatted text, and Markdown (common ChatGPT output format).
 2. **Normalization Stage**: Cleans raw web copy artifacts (e.g., "Copy code" buttons, extraneous whitespace, chat bubbles).
-3. **AST / Block Analysis**: Parses markdown into an Abstract Syntax Tree (headings, paragraphs, lists, code fences, blockquotes, tables).
+3. **AST / Block Analysis**: Parses markdown into an Abstract Syntax Tree (headings, paragraphs, lists, code fences, blockquotes, tables, and optional KaTeX math).
 4. **Layout Mapping**:
    - For *Faithful PDF*: Passes AST directly to the linear document renderer.
-   - For *Study Notes*: Groups AST nodes into summary cards, key term grids, and structured body blocks.
-5. **Print & PDF Generation**: Generates clean printable layouts using CSS print styles and client-side PDF export libraries in subsequent phases.
+   - For *Study Notes*: Groups AST nodes into summary cards, key term grids, and structured body blocks with pre-export editing.
+5. **PDF Generation Workflow**:
+   - Primary: Single-click direct PDF download (library choice pending benchmark of HTML/CSS print-to-PDF vs. `@react-pdf/renderer`).
+   - Secondary: Browser print dialog via `@media print`.
 
 ---
 
 ## 5. Phased Implementation Roadmap
 
-- [x] **Phase 0: Project Foundation** (Current)
-  - Vite + React 19 + TypeScript scaffold.
-  - Clean responsive UI shell and mode selector.
-  - Documented specification and development commands.
-  - Build and lint checks passing.
-- [ ] **Phase 1: Input & Markdown Normalization**
-  - Parsing ChatGPT markdown output.
-  - Sanitization and clipboard handling.
-  - Live preview component.
-- [ ] **Phase 2: Dual Mode Layout Engine**
-  - Faithful PDF DOM renderer.
-  - Study Notes structural transformation engine.
-- [ ] **Phase 3: Client-Side PDF Generation**
-  - Print style optimization and client-side PDF engine integration.
-  - Page margin, header/footer, and page break controls.
-- [ ] **Phase 4: Polish, Theme & Export Customization**
+- [x] **Phase 0: Project Foundation** (Completed Baseline)
+  - Vite + React 19 + TypeScript standalone scaffold.
+  - Clean responsive UI shell and dual-mode selector.
+  - Approved SRS v1.2.0 and specification documentation.
+  - Build, lint, and repository separation verified.
+- [x] **Phase 1: Input Ingestion, Normalization & Core Preview** (Completed)
+  - Universal user-initiated paste workspace & drag-and-drop file import.
+  - Conservative copy-artifact sanitization and CommonMark + GFM parsing (headings, lists, code fences, tables).
+  - Safe HTML rendering with DOMPurify XSS sanitization and secure link handling.
+  - Live split/stacked responsive preview (KaTeX, local history, and PWA deferred).
+- [x] **Benchmark Spike: PDF Renderer Evaluation** (Pre-Phase 2 Completed)
+  - Isolated comparative spike of HTML/CSS print-to-PDF vs. `@react-pdf/renderer` vs. `jspdf`.
+  - Empirically proven: `@react-pdf/renderer` crashed on `NotoSansBengali-Regular.ttf` with null `xCoordinate` in fontkit, rejected `.ttc` fonts, and cannot render DOM-based KaTeX math; `jspdf` produced unjoined, broken ligatures; HTML/CSS Paged-Media provided 100% typographic accuracy and vector KaTeX.
+  - Formally documented in `benchmark/BENCHMARK_REPORT.md`.
+- [x] **Phase 2: Dual-Mode Layout Engine, Editable Review & KaTeX Math** (Completed)
+  - Faithful Mode preserving source wording, order, and structure verbatim.
+  - Deterministic, rule-based Study Notes extractor (core takeaways, glossary definitions, callout cards, exam checklist).
+  - Complete original source preservation (verbatim archive details block; zero content loss).
+  - Pre-export editable review workspace allowing student customization before export, with one-click reset to generated.
+  - Client-side KaTeX LaTeX math formula rendering (`$...$`, `$$...$$`, `\(...\)`, `\[...\]`) with DOMPurify MathML & SVG profiles.
+  - Transparent heuristic disclaimer banner communicating rule-based boundaries without external AI.
+  - Print-oriented CSS foundations (`@page`, `@media print`, orphan heading prevention, break-inside protection).
+  - Comprehensive unit and integration test suite passing with 35 tests.
+- [x] **Phase 3: Production PDF Export & Local Storage Integration** (Completed)
+  - **ADR-001 Architecture Decision (Option C)**: Approved differentiated export strategy (Web: High-Fidelity Vector Print-to-PDF with interactive guidance UI; Desktop: Native direct-to-file save via custom WebView2 `PrintToPdfAsync` in Phase 4).
+  - **Primary Web Export**: Integrated primary "Save as PDF (Vector)" action utilizing the verified Chromium/WebKit native HarfBuzz paged-media engine, delivering 100% vector typography, Bengali conjuncts, and KaTeX math.
+  - **Export Guidance Modal**: Integrated user-friendly pre-export modal providing 1-step destination guidance ("Save as PDF"), live suggested filename preview (`StudyPDF-[Mode]-[Topic]-[Date].pdf`), and dynamic document title injection.
+  - **Fallback Export**: Secondary "Download Image PDF" action using dynamic-imported `html2canvas` + `jsPDF` with explicit non-searchable disclaimer for restricted environments.
+  - **Storage Abstraction Layer (`REQ-STO`)**: Decoupled `DocumentStorageAdapter` interface with IndexedDB web adapter and resilient in-memory fallback.
+  - **Local History & Privacy**: Slide-over history drawer with configurable 20-document FIFO limit, granular document deletion, and immediate "Clear All Local Data" purge action.
+  - **Automated Test Suite**: 53 unit and component tests passing across storage, export, study notes, normalization, and UI integration.
+- [ ] **Phase 4: Desktop Shell (Tauri 2), Polish & PWA Enhancements**
+  - Desktop packaging with Tauri 2 and native silent `PrintToPdfAsync` command.
+  - Dark/light theme styling refinements.
+  - PWA service worker offline caching and installable manifest.
   - Font choice, paper size (A4 / Letter), and dark/light preview toggles.

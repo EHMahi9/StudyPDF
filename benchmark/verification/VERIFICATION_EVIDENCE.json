@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-10-15T19:24:03.621Z",
+  "environment": {
+    "platform": "win32",
+    "nodeVersion": "v24.16.0"
+  },
+  "networkPrivacy": {
+    "totalObservedRequests": 13,
+    "externalRequestsCount": 0,
+    "externalRequestsList": [],
+    "privacyVerified100PercentLocal": true
+  },
+  "liveDomInspection": {
+    "previewExists": true,
+    "textLength": 5265,
+    "bengaliConjuncts": {
+      "hasBengaliJna": true,
+      "hasBengaliHma": true,
+      "hasBengaliKsa": true,
+      "hasBengaliKri": true
+    },
+    "katexMetrics": {
+      "katexCount": 35,
+      "mathMLCount": 35,
+      "htmlCount": 35
+    },
+    "tableMetrics": {
+      "tableFound": true,
+      "thCount": 7,
+      "tdCount": 35
+    },
+    "codeBlockWrapping": {
+      "found": true,
+      "whiteSpace": "pre",
+      "wordBreak": "normal"
+    }
+  },
+  "indexedDbVerification": {
+    "initialSave": {
+      "savedInIndexedDB": true,
+      "count": 1,
+      "records": [
+        {
+          "id": "doc_1792092247824_w0lbim",
+          "title": "CS 402: Advanced Algorithms & Data Structures (উন্নত অ্যালগরিদম ও ডেটা স্ট্রাকচা",
+          "mode": "faithful",
+          "wordCount": 699,
+          "updatedAt": 1792092247824
+        }
+      ]
+    },
+    "persistedAfterReload": {
+      "persistedAfterReload": true,
+      "count": 1,
+      "firstTitle": "CS 402: Advanced Algorithms & Data Structures (উন্নত অ্যালগরিদম ও ডেটা স্ট্রাকচা"
+    },
+    "loadFromHistory": {
+      "workspaceRestored": true,
+      "editorValueLength": 4897
+    },
+    "fifoEviction": {},
+    "individualDelete": {},
+    "clearAll": {
+      "cleared": true,
+      "remainingRecordsInDb": 0
+    }
+  },
+  "cancellationRecovery": {
+    "suggestedName": "Untitled Study Notes",
+    "modalClosedCleanly": true,
+    "workspaceIntact": true
+  },
+  "productionPdfFidelity": {
+    "pdfPath": "D:\\Code\\Node\\study-pdf\\benchmark\\verification\\production-app-vector.pdf",
+    "fileSizeKb": 314.76,
+    "fileSizeBytes": 322315,
+    "isValidPdfHeader": true,
+    "totalStreams": 75,
+    "textStreamsWithTjOperators": 6,
+    "hasFontDescriptors": true,
+    "hasToUnicodeCMap": true,
+    "vectorSelectableTextConfirmed": true,
+    "withinSizeThreshold": true
+  },
+  "fallbackImageExport": {
+    "fallbackTabRendered": true,
+    "disclaimerDisplayed": true
+  }
+}
