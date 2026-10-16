@@ -16,18 +16,23 @@ Students frequently turn to ChatGPT for academic explanations, study guides, cod
 
 ## Current Status
 
-- **Phase**: `Phase 3: Production PDF Export & Local Storage Integration`
-- **Milestone Status**: Completed & Verified (All 53 tests passing, 0 linter errors)
-- **Next Milestone**: `Phase 4: Desktop Shell (Tauri 2), Polish & PWA Enhancements`
+- **Phase**: `Phase 3: Production PDF Export & Local Storage Integration (Web Application)`
+- **Implementation Status**: Implemented & Automated-Test Verified (53 unit/integration tests passing; 0 linter errors, 3 test-harness parameter warnings; production build passing)
+- **Live Verification**: Vector export and overflow-free wrapping verified in Chromium/headless CDP. Cross-browser verification (Firefox, Safari, mobile) and physical printer testing remain pending.
+- **Architecture Status**: ADR-001 (Option C) is currently **Pending Approval** (Web implementation built; desktop architecture proposed).
+- **Next Milestone**: `Phase 4: Desktop Shell (Tauri 2 — Proposed / Unimplemented), Polish & PWA Enhancements`
 
-### Phase 3 Accomplishments
-- [x] **ADR-001 Architecture Decision (Option C)**: Approved differentiated export strategy (Web: High-Fidelity Vector Print-to-PDF with interactive guidance UI; Desktop: Native direct-to-file save via custom WebView2 `PrintToPdfAsync` in Phase 4).
-- [x] **Primary Vector PDF Export**: Integrated primary "Save as PDF (Vector)" action utilizing the verified Chromium/WebKit native HarfBuzz paged-media engine, delivering 100% vector typography, Bengali conjuncts, and KaTeX math.
-- [x] **Pre-Export Guidance Modal**: Integrated user-friendly pre-export modal providing 1-step destination guidance ("Save as PDF"), live suggested filename preview (`StudyPDF-[Mode]-[Topic]-[Date].pdf`), and dynamic document title injection.
-- [x] **Fallback Direct Image Export**: Secondary "Download Image PDF" action using dynamic-imported `html2canvas` + `jsPDF` with explicit non-searchable disclaimer for restricted environments.
+### Current Web Implementation (Phase 3)
+- [x] **Primary Vector PDF Export (Web)**: Primary "Save as PDF (Vector)" action utilizing the browser's native HarfBuzz paged-media engine, delivering vector text, properly shaped Bengali conjuncts, and vector KaTeX math output in tested Chromium environments. Cross-browser and physical print verification remain pending.
+- [x] **Pre-Export Guidance Modal**: User-friendly pre-export modal providing 1-step destination guidance ("Save as PDF"), live suggested filename preview (`StudyPDF-[Mode]-[Topic]-[Date].pdf`), and dynamic document title injection.
+- [x] **Fallback Direct Image Export**: Secondary "Download Image PDF" action using dynamic-imported `html2canvas` + `jsPDF` with explicit non-searchable disclaimer for restricted environments (implemented as fallback; awaiting final product acceptance).
 - [x] **Storage Abstraction Layer (`REQ-STO`)**: Decoupled `DocumentStorageAdapter` interface with IndexedDB web adapter and resilient in-memory fallback.
 - [x] **Local History & Privacy Drawer**: Slide-over history drawer with configurable 20-document FIFO limit, granular document deletion, and immediate "Clear All Local Data" purge action.
-- [x] **53 Automated Unit and Integration Tests**: 100% passing test suite across storage, export, study notes, normalization, math, and App integration (`npm test`).
+- [x] **53 Automated Unit and Integration Tests**: All 53 automated unit and integration tests passing across storage, export, study notes, normalization, math, and App integration (`npm test`). Production build passes cleanly with 0 lint errors (3 test-harness parameter warnings).
+
+### Architecture & Platform Status
+- **ADR-001 Architecture Recommendation (Option C — Pending Approval)**: Proposed differentiated export strategy (Web: High-Fidelity Vector Print-to-PDF with interactive guidance UI; Desktop: Native direct-to-file save via custom WebView2 `PrintToPdfAsync` in Phase 4). The web portion is implemented; formal stakeholder approval of Option C and authorization for Phase 4 desktop development remain pending.
+- **Desktop Shell (Phase 4 — Proposed / Unimplemented)**: Tauri 2 desktop shell with silent direct-to-file export (`PrintToPdfAsync`) is a future phase proposal. No desktop code or Rust toolchain currently exists in the repository.
 
 ---
 

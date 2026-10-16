@@ -1,12 +1,12 @@
 # Software Requirements Specification (SRS) for StudyPDF
 
-**Document Version:** 1.2.1-APPROVED  
-**Status:** APPROVED BASELINE  
-**Approval Date:** October 15, 2026  
-**Reconciliation Date:** October 15, 2026  
-**System Name:** StudyPDF  
-**Repository Working Directory:** `D:\Code\Node\study-pdf`  
-**Current Commit Baseline:** `3a9ff93` (Phase 0: Project Foundation)  
+**Document Version:** 1.3.0-WORKING-DRAFT<br />
+**Status:** WORKING SPECIFICATION (Phase 0–3 Web Implemented & Test-Verified; ADR-001 & Phase 4 Pending Formal Stakeholder Ratification)<br />
+**Approved Baseline Version:** 1.2.1 (Approved October 15, 2026)<br />
+**Last Updated:** October 16, 2026<br />
+**System Name:** StudyPDF<br />
+**Repository Working Directory:** `D:\Code\Node\study-pdf`<br />
+**Current Implementation Baseline Commit:** `119eec8` (Phase 3 Web Export & Local Storage Integration)
 
 ---
 
@@ -40,7 +40,7 @@ The system is architected around two core export paradigms:
 - **v1.1.0 (Oct 15, 2026):** Major review draft introducing primary direct PDF export, removing absolute fidelity claims, introducing decoupled storage abstraction, and establishing cross-platform adapter requirements.
 - **v1.2.0 (Oct 15, 2026):** Approved baseline recording final stakeholder decisions: KaTeX math deferred to Phase 2, PDF renderer benchmark spike scheduled pre-Phase 2, PWA offline caching deferred to Phase 4.
 - **v1.2.1 (Oct 15, 2026):** Reconciled phase scheduling to formally assign `REQ-STO` (Storage abstraction & IndexedDB local history) to Phase 3 alongside direct PDF export/download, ensuring Phase 1 strictly contains input capture, normalization, CommonMark/GFM parsing, and live preview.
-- **v1.3.0 (Oct 16, 2026):** Formally incorporated ADR-001 Architecture Decision (Option C): Differentiated Web (Vector Print-to-PDF with interactive guidance UI) and Desktop (Tauri 2 + WebView2 silent direct save); marked Phase 3 PDF Export and REQ-STO Storage abstraction as implemented and verified.
+- **v1.3.0 (Oct 16, 2026):** Working draft recording Phase 3 Web implementation (vector print-to-PDF guidance workflow, fallback image PDF, IndexedDB storage adapter, and local history drawer; 53 automated tests passing). Records ADR-001 Architecture Recommendation (Option C: Differentiated Web and Desktop Export) as proposed pending formal stakeholder ratification; marks desktop direct-to-file export (`PrintToPdfAsync`) as proposed and unimplemented.
 
 ---
 
@@ -180,7 +180,7 @@ All requirements in this specification have completed stakeholder review and are
 - **REQ-MOD-FTH-03 [APPROVED] — Academic Page Layout:**  
   Renders using standard academic margins (0.75 in / 20 mm), running document title header, generation timestamp, and running page numbers (`Page X of Y`).
 - **REQ-MOD-FTH-04 [APPROVED] — Page Break Discipline:**  
-  Prevents orphaned headings (`break-after: avoid` on `h1`–`h4`) and avoids breaking code blocks or table rows mid-line across page breaks wherever layout geometry permits.
+  Applies print CSS page-break controls (`break-after: avoid` on `h1`–`h4`) to reduce heading orphans and avoids breaking code blocks or table rows mid-line across page breaks wherever layout geometry permits (exact pagination can vary across browser print engines and content lengths).
 
 *Acceptance Criteria for REQ-MOD-FTH:*
 1. Text extracted from the generated Faithful PDF matches input source text character-for-character (excluding normalized whitespace/copy artifacts).
@@ -220,17 +220,17 @@ All requirements in this specification have completed stakeholder review and are
 
 ---
 
-### 3.5 PDF Generation & Renderer Architecture (REQ-PDF) [IMPLEMENTED & VERIFIED IN PHASE 3]
+### 3.5 PDF Generation & Renderer Architecture (REQ-PDF) [WEB IMPLEMENTED & TEST-VERIFIED; DESKTOP PROPOSED]
 
-The PDF renderer benchmark spike (`benchmark/BENCHMARK_REPORT.md`) and Phase 3 feasibility spike (`benchmark/feasibility/FEASIBILITY_REPORT.md`) empirically proved that native Chromium/WebKit paged-media engines deliver 100% vector typography, HarfBuzz Bengali shaping, crisp vector KaTeX equations, and zero-orphan heading discipline, while pure client-side raster downloads (`html2canvas` + `jsPDF`) produce non-selectable, non-searchable bitmap PDFs with sliced lines across margins.
+The PDF renderer benchmark spike (`benchmark/BENCHMARK_REPORT.md`) and Phase 3 feasibility spike (`benchmark/feasibility/FEASIBILITY_REPORT.md`) demonstrated that native Chromium/WebKit paged-media engines deliver selectable vector typography, proper HarfBuzz Bengali shaping, and vector KaTeX equations in tested browser environments, with CSS page-break controls to reduce heading orphans and keep table rows intact (though exact pagination can vary across browser engines and document structures). In contrast, client-side raster downloads (`html2canvas` + `jsPDF`) produce non-selectable bitmap PDFs with potential slicing of lines across page boundaries.
 
-Under approved **ADR-001 (Option C: Differentiated Platform Architecture)**:
-- **REQ-PDF-01 [APPROVED — REVISED BY ADR-001] — Primary Web Vector PDF Export Workflow:**  
-  For the Web platform, the primary export workflow shall utilize the high-fidelity paged-media vector pipeline (`window.print()` with `@media print` stylesheets). The interface shall present an interactive pre-export guidance modal that clearly instructs students to select "Save as PDF" in the browser's print destination dropdown, provides live suggested filename previews (`StudyPDF-[Mode]-[Topic]-[Date].pdf`), and dynamically sets `document.title` to ensure accurate default filenames.
-- **REQ-PDF-02 [APPROVED — REVISED BY ADR-001] — Desktop Silent Direct-to-File Save:**  
-  For the Desktop platform (Tauri 2), the application shall implement a silent direct-to-file export workflow via a custom Rust command invoking Microsoft WebView2's COM API `CoreWebView2.PrintToPdfAsync()`, saving directly to the path chosen by the student via `@tauri-apps/plugin-dialog` without displaying any print dialog.
-- **REQ-PDF-03 [APPROVED — REVISED BY ADR-001] — Secondary Fallback Image PDF Download:**  
-  The Web interface shall provide an optional secondary action labeled "Download Image PDF (Fallback)" utilizing `html2canvas` and `jsPDF` for students on locked-down or legacy browser environments where native system printing is disabled. The UI must clearly disclose that text in this fallback mode is non-searchable and equations are rasterized.
+Under proposed **ADR-001 (Option C: Differentiated Platform Architecture — Recommended; Pending Formal Stakeholder Ratification)**:
+- **REQ-PDF-01 [PROPOSED ARCHITECTURE — IMPLEMENTED IN WEB] — Primary Web Vector PDF Export Workflow:**<br />
+  For the Web platform, the primary export workflow shall utilize the high-fidelity paged-media vector pipeline (`window.print()` with `@media print` stylesheets). The interface shall present an interactive pre-export guidance modal that clearly instructs students to select "Save as PDF" in the browser's print destination dropdown, provides live suggested filename previews (`StudyPDF-[Mode]-[Topic]-[Date].pdf`), and dynamically sets `document.title` to ensure accurate default filenames. (Implemented and verified via automated tests and Chromium live browser inspection; cross-browser and physical print verification remain pending).
+- **REQ-PDF-02 [PROPOSED — UNIMPLEMENTED] — Desktop Silent Direct-to-File Save:**<br />
+  For the Desktop platform (Tauri 2), the application shall implement a silent direct-to-file export workflow via a custom Rust command invoking Microsoft WebView2's COM API `CoreWebView2.PrintToPdfAsync()`, saving directly to the path chosen by the student via `@tauri-apps/plugin-dialog` without displaying any print dialog. (Unimplemented; scheduled for Phase 4 subject to formal toolchain and architecture authorization).
+- **REQ-PDF-03 [PROPOSED ARCHITECTURE — IMPLEMENTED IN WEB] — Secondary Fallback Image PDF Download:**<br />
+  The Web interface shall provide an optional secondary action labeled "Download Image PDF (Fallback)" utilizing `html2canvas` and `jsPDF` for students on locked-down or legacy browser environments where native system printing is disabled. The UI must clearly disclose that text in this fallback mode is non-searchable and equations are rasterized. (Implemented as fallback; pending final product acceptance).
 - **REQ-PDF-04 [COMPLETED & VERIFIED] — Benchmark Spike Protocol:**  
   Completed and documented in `benchmark/BENCHMARK_REPORT.md` and `benchmark/feasibility/FEASIBILITY_REPORT.md`.
 - **REQ-PDF-05 [COMPLETED & VERIFIED] — Dependency Discipline:**  
@@ -239,13 +239,13 @@ Under approved **ADR-001 (Option C: Differentiated Platform Architecture)**:
 *Acceptance Criteria for REQ-PDF:*
 1. Clicking "Export PDF" opens the pre-export guidance modal displaying live suggested filename and 1-step destination guidance.
 2. Clicking "Open Print Window" sets `document.title` to the formatted filename and triggers native `window.print()`.
-3. Output vector PDF contains 100% selectable text, perfect HarfBuzz Bengali script, and vector KaTeX math equations at any zoom level.
+3. Output vector PDF in tested Chromium environments contains selectable text, properly shaped HarfBuzz Bengali script, and vector KaTeX math equations without raster pixelation.
 4. Output file size for a 3-page document remains under 600 KB (empirically verified at ~384 KB).
 5. Secondary image PDF download operates as a working fallback on demand.
 
 ---
 
-### 3.6 Storage Abstraction & Document Management (REQ-STO) [Scheduled for Phase 3]
+### 3.6 Storage Abstraction & Document Management (REQ-STO) [IMPLEMENTED & TEST-VERIFIED IN WEB]
 
 - **REQ-STO-01 [APPROVED] — Formal Storage Abstraction Layer:**  
   All document persistence must operate through a unified, decoupled storage interface:
@@ -420,19 +420,19 @@ Under approved **ADR-001 (Option C: Differentiated Platform Architecture)**:
 ### 8.1 Summary of Approved Decisions & Progress
 1. **Phase 0 (Foundation):** Completed. Scaffolded Vite + React 19 + TypeScript standalone app with strict MAHI isolation.
 2. **Phase 1 (Ingestion & Live Preview):** Completed. Ingests clipboard/file text, normalizes ChatGPT artifacts, parses CommonMark/GFM, sanitizes with DOMPurify, and renders live preview.
-3. **Pre-Phase 2 Benchmark Spike:** Completed. Evaluated `@react-pdf/renderer` (crashed on `NotoSansBengali` in fontkit), `jspdf` (broken ligatures), and HTML/CSS Paged-Media (100% typographic fidelity, vector KaTeX).
+3. **Pre-Phase 2 Benchmark Spike:** Completed. Evaluated `@react-pdf/renderer` (crashed on `NotoSansBengali` in fontkit), `jspdf` (broken ligatures), and HTML/CSS Paged-Media (accurate typography, properly shaped Bengali conjuncts, and vector KaTeX in tested engines).
 4. **Phase 2 (Dual Modes, Editable Review & KaTeX Math):** Completed.
    - Faithful Mode preserves source verbatim.
    - Deterministic rule-based Study Notes extracts takeaways, glossary, callouts, and checklists.
    - Complete original source is preserved in an accessible verbatim archive (zero silent loss).
    - Pre-export editable review allows student customization with one-click reset to generated.
    - Client-side KaTeX LaTeX math formula rendering (`$...$`, `$$...$$`, `\(...\)`, `\[...\]`).
-   - Print-oriented CSS foundations (`@page`, `@media print`, orphan heading prevention, break-inside protection).
-5. **Phase 3 Feasibility & Export Gate:**
-   - Primary Workflow Requirement: Standalone direct PDF download without mandatory browser print dialog.
-   - Secondary Workflow Requirement: Browser print dialog via `@media print`.
-   - Feasibility Spike: Phase 3 will investigate direct client-side binary PDF generation mechanisms preserving Bengali ligatures and KaTeX vector math (including evaluating Tauri 2 native webview print-to-PDF capabilities for desktop, and headless/WASM print pipelines for web).
+   - Print-oriented CSS foundations (`@page`, `@media print`, page-break controls to reduce heading orphans, and break-inside protection).
+5. **Phase 3 Web Export & Local Storage (Working Draft State):**
+   - Feasibility Spike: Documented in `benchmark/feasibility/FEASIBILITY_REPORT.md` and `benchmark/verification/run-live-verification.ts`.
+   - Web Implementation: Built primary "Save as PDF (Vector)" with guided pre-export UI, fallback image PDF download, IndexedDB storage adapter, and local history drawer (53 automated tests passing, 0 lint errors, production build succeeding). Verified in Chromium (including large-document wrapping test). Cross-browser testing (Firefox, Safari) and physical print checks pending.
+   - Proposed Architecture: ADR-001 (Option C) proposed pending formal stakeholder ratification; desktop direct-to-file export (`PrintToPdfAsync`) remains unimplemented.
 
 ### 8.2 Next Milestone Gate
-- **Status:** **PHASE 2 COMPLETED & VERIFIED.**
-- **Gate:** Awaiting explicit user authorization before launching Phase 3 implementation or package installation.
+- **Status:** **PHASE 3 WEB IMPLEMENTATION COMPLETED & AUTOMATED-TEST VERIFIED.**
+- **Gate:** Awaiting formal stakeholder ratification of ADR-001 (Option C), final product acceptance of the fallback image PDF, and authorization for Phase 4 desktop toolchain initialization.

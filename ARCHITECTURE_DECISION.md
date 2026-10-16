@@ -35,7 +35,7 @@ We evaluated whether a pure client-side vector library can produce direct vector
 3. **WASM HarfBuzz / Typst Ports (Technical Assessment):**
    * While compiling HarfBuzz to WASM is theoretically possible, no production-ready, lightweight browser package exists that marries WASM HarfBuzz with complete KaTeX SVG/MathML rendering and CSS paged-media pagination within acceptable bundle boundaries.
 4. **Browser Paged-Media Pipeline (`@media print` / Print-to-PDF):**
-   * **Verified Capability:** The browser's native print engine utilizes the compiled Chromium/WebKit HarfBuzz engine, rendering 100% perfect Bengali ligatures, crisp vector KaTeX equations, zero-orphan headings (`break-after: avoid`), and row-intact tables (`break-inside: avoid`), with 100% selectable text in an optimal file size (~384 KB).
+   * **Verified Capability:** The browser's native print engine utilizes the browser's HarfBuzz shaping engine, rendering properly shaped Bengali ligatures, crisp vector KaTeX equations, selectable text, and row-intact tables (`break-inside: avoid`), while print CSS applies page-break controls (`break-after: avoid`) to reduce orphaned headings (though exact pagination can vary across browser engines and document structures), achieving an optimal file size (~384 KB for a 3-page test document in Chromium).
    * **Browser Sandbox Boundary:** For web security reasons, no standard web browser allows a web page to invoke this native engine silently to write directly to disk without displaying the browser's native print dialog.
 
 ---
@@ -65,12 +65,12 @@ The following 8 criteria provide unambiguous, automated and manual verification 
 
 | # | Dimension | Measurable Acceptance Criteria | Verification Method |
 | :--- | :--- | :--- | :--- |
-| **AC-1** | **Bengali Conjuncts & Vowels** | 100% correct ligature assembly and vowel sign reordering (e.g. কি, কে, কৈ, কৃ, ক্ষমা, বিজ্ঞান, সত্ত্ব, ব্রাহ্মণ). No displaced vowels, broken dotted circles (◌), or untranslated Unicode glyphs. | Visual inspection against reference render in `A4 Sheet View`. |
+| **AC-1** | **Bengali Conjuncts & Vowels** | Correct ligature assembly and vowel sign reordering (e.g. কি, কে, কৈ, কৃ, ক্ষমা, বিজ্ঞান, সত্ত্ব, ব্রাহ্মণ). No displaced vowels, broken dotted circles (◌), or untranslated Unicode glyphs. | Visual inspection against reference render in `A4 Sheet View`. |
 | **AC-2** | **Mixed Bengali & English** | Inline mixed sentences (e.g. "Bubble Sort (বাবল সর্ট) $O(n)$") maintain correct baseline alignment, font-family fallbacks, and word spacing without clipping. | Automated visual regression test with sample documents. |
 | **AC-3** | **KaTeX Equations** | Both inline (`$...$`) and display (`$$...$$`, `\[...\]`) formulas render crisp vector glyphs, square root bars, and fraction lines. Zooming to 400% in Adobe Acrobat / Chrome reveals zero bitmap pixelation. | Inspection of output PDF at 400% zoom. |
 | **AC-4** | **Searchable & Selectable Text** | The output PDF must contain decompressed text streams (`Tj`/`TJ` operators). All English and Bengali text can be highlighted, copied, and found using Ctrl+F search in standard PDF readers. | Node stream audit script (`pdf.includes('Tj')` or `pdf-parse`) and manual Ctrl+F test. |
 | **AC-5** | **GFM Tables & Code Blocks** | Tables maintain borders, cell padding, and header contrast. Code blocks wrap long lines (>150 chars) without horizontal clipping or overflow off the page margins. | Export verification of CS 301 benchmark document containing 160-char lines. |
-| **AC-6** | **Page Break & Heading Discipline** | Headings never appear as orphans at the bottom of a page (`break-after: avoid`). Tables and multi-line equations do not slice in half across margins (`break-inside: avoid`). Margins conform to A4 standard (18mm top/bottom, 16mm sides). | Multi-page boundary inspection in PDF viewer. |
+| **AC-6** | **Page Break & Heading Discipline** | Print CSS applies page-break controls (`break-after: avoid` on headings, `break-inside: avoid` on tables and equations) to reduce heading orphans and split elements across margins where layout geometry permits (exact pagination may vary across browser print engines). Margins conform to A4 standard (18mm top/bottom, 16mm sides). | Multi-page boundary inspection in PDF viewer. |
 | **AC-7** | **Cancellation & Error Handling** | If user cancels the save/print dialog, the UI restores cleanly with no unhandled promise rejections, frozen loading spinners, or lost draft text. | Manual verification of dialog dismiss / cancel flow. |
 | **AC-8** | **File Validity & Reasonable Size** | Output file is a valid PDF 1.4+ document conforming to ISO 32000-1. File size for a 3-page document with fonts must remain under 600 KB (target: 300–450 KB). | `fs.statSync().size < 614400` bytes and PDF reader integrity check. |
 
@@ -92,7 +92,7 @@ The following 8 criteria provide unambiguous, automated and manual verification 
 * **User Experience:**
   * User clicks **"Export PDF"**.
   * A lightweight, polite modal/tooltip provides 1-step guidance: *"Select 'Save as PDF' in the destination dropdown to generate crisp, searchable vector notes."*
-  * The system print preview opens instantly with perfect A4 paged layout, headers, and pagination.
+  * The system print preview opens promptly with A4 paged layout, headers, and pagination.
 * **Known Limitations:** Requires the user to confirm/click "Save" in the browser print preview rather than silently downloading to the browser bar.
 * **Implementation Cost:** Low to Medium (the CSS paged-media foundations are already built and verified in Phase 2).
 * **Requirements Requiring Explicit Approval:** Requires updating SRS Requirement `REQ-OUT-001` and `REQ-OUT-004` to recognize the native browser print engine as the approved web export path.
@@ -110,25 +110,29 @@ The following 8 criteria provide unambiguous, automated and manual verification 
 
 ---
 
-## 6. Recommended Architecture & Proposed Path Forward
+## 6. Recommended Architecture & Current Status
 
-**Recommendation: Adopt Option C (Differentiated Platform Architecture), executing Web Phase 3 first under Option B.**
+**Recommendation: Adopt Option C (Differentiated Platform Architecture), executing Web Phase 3 under Option B.**
 
-1. **Immediate Next Step (Phase 3: Production Web Export):**
-   * Integrate the primary **"Save as PDF (Vector)"** action using the verified CSS Paged Media pipeline.
-   * Add a polite, polished pre-export modal/popover in the UI with a visual 1-step instruction: *"Click 'Save' in the print preview to download your vector PDF."*
-   * Update the document export view to guarantee A4 print cleanliness.
-   * Provide an optional advanced/secondary button: *"Export as Image PDF (Non-searchable fallback)"* for users on locked-down legacy browsers.
-2. **Subsequent Desktop Step (Phase 4: Tauri Packaging):**
-   * Initialize `src-tauri` once authorized, install Rust, implement `PrintToPdfAsync`, and demonstrate the single-click native direct-to-disk save.
+1. **Phase 3 Status (Web Export Implemented & Automated-Test Verified):**
+   * The web application implementation of Option B has been built and verified via 53 automated tests and Chromium live-browser inspection:
+     * Primary **"Save as PDF (Vector)"** action using the CSS Paged Media pipeline, which produced vector text, properly shaped Bengali conjuncts, and vector KaTeX formulas in the tested Chromium print pipeline.
+     * Pre-export modal providing 1-step visual guidance: *"Select 'Save as PDF' in the destination dropdown"*, suggested filename formatting, and dynamic document title injection.
+     * Secondary fallback action: *"Download Image PDF (Fallback)"* using dynamically imported `html2canvas` + `jsPDF` with explicit non-searchable disclaimer (implemented as fallback; awaiting final product acceptance).
+     * Decoupled `DocumentStorageAdapter` with IndexedDB implementation and local history drawer.
+   * Full cross-browser verification (Firefox, Safari, mobile) and physical printer testing remain pending.
+2. **Phase 4 Status (Desktop Architecture Proposed — Unimplemented):**
+   * Tauri 2 native silent export via `PrintToPdfAsync` is a proposed architectural design.
+   * Zero desktop code or Rust toolchain currently exists in the repository.
+   * Implementation remains pending formal stakeholder authorization to initialize `src-tauri` and install the desktop toolchain.
 
 ---
 
-## 7. Unresolved Questions for User Review
+## 7. Outstanding Decision Items for Stakeholder Ratification
 
-1. **Approval of Option C / Option B for Web:**
-   * Do you approve adopting the vector browser print-to-PDF workflow (`window.print()` + guided UI) as the official Web implementation of `REQ-OUT-001`?
-2. **Secondary Fallback Toggle:**
-   * Should the application include the `html2canvas` + `jsPDF` direct download as a labeled secondary fallback (*"Download as Image PDF"*), or should we omit it completely to prevent user confusion regarding text searchability?
-3. **Authorization to Update SRS:**
-   * Upon your approval of the decision option, should `SRS.md` and `PROJECT_SPEC.md` be updated to reflect this platform differentiation?
+1. **Formal Ratification of Option C / Option B for Web:**
+   * Does the stakeholder formally approve Option C (or Option B for the web platform) as the official permanent architecture for `REQ-OUT-001`? (Status: **Pending Approval**; web implementation is currently built as a working baseline).
+2. **Secondary Fallback Image PDF Retention:**
+   * Is the secondary `html2canvas` + `jsPDF` direct download acceptable as an emergency fallback with its non-searchability disclaimer, or should it be removed in production to avoid user confusion?
+3. **Authorization for Phase 4 Desktop Toolchain:**
+   * Is authorization granted to introduce the Rust toolchain, Tauri 2 CLI, and `src-tauri` structure when Phase 4 begins?
