@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
+import { ArrowRightIcon, EyeIcon, FileTextIcon, PageIcon, PenIcon } from './Icons';
 
 interface MarkdownPreviewProps {
   htmlContent: string;
   hasInput: boolean;
   selectedMode: 'faithful' | 'notes';
   isNotesCustomEdited?: boolean;
-  onOpenExport?: () => void;
+  onLoadSample?: () => void;
+  includeColophon?: boolean;
 }
 
 export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
@@ -13,46 +15,48 @@ export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
   hasInput,
   selectedMode,
   isNotesCustomEdited,
-  onOpenExport,
+  onLoadSample,
+  includeColophon = false,
 }) => {
   const [printLayoutPreview, setPrintLayoutPreview] = useState<boolean>(false);
 
   return (
-    <div className={`preview-container ${printLayoutPreview ? 'print-simulation' : ''}`} aria-label="Live document preview">
-      <div className="preview-header">
-        <div className="preview-mode-tag">
-          <span className="live-dot" aria-hidden="true" />
-          <span>Live Formatted Preview</span>
+    <div
+      className={`preview-container ${printLayoutPreview ? 'print-simulation' : ''}`}
+      aria-label="Live document preview"
+    >
+      <div className="preview-header workspace-toolbar">
+        <div className="panel-heading">
+          <span className="panel-heading-icon" aria-hidden="true">
+            <EyeIcon size={17} />
+          </span>
+          <div className="panel-heading-copy">
+            <span className="panel-title">Document preview</span>
+            <span className="panel-subtitle">
+              {hasInput ? 'Set for a clean A4 page' : 'Pure white paper, always'}
+            </span>
+          </div>
         </div>
 
         <div className="preview-header-right">
           <button
             type="button"
-            className={`print-toggle-btn ${printLayoutPreview ? 'active' : ''}`}
+            className={`page-view-btn ${printLayoutPreview ? 'active' : ''}`}
             onClick={() => setPrintLayoutPreview(!printLayoutPreview)}
-            title="Toggle A4 Page Print Margin Simulation"
+            title="Toggle page margin simulation"
+            aria-pressed={printLayoutPreview}
           >
-            {printLayoutPreview ? '📄 A4 Sheet View' : '🖥️ Fluid Screen View'}
+            <PageIcon size={14} />
+            <span>{printLayoutPreview ? 'A4 page' : 'Fluid view'}</span>
           </button>
-
-          {hasInput && onOpenExport && (
-            <button
-              type="button"
-              className="export-trigger-btn"
-              onClick={onOpenExport}
-              title="Open Export PDF dialog"
-            >
-              📥 Export PDF
-            </button>
-          )}
 
           <span className="mode-indicator-pill">
             {selectedMode === 'faithful' ? (
-              'Mode 1: Faithful Document'
+              'Faithful'
             ) : (
               <>
-                Mode 2: Study Notes
-                {isNotesCustomEdited && <span className="edited-indicator"> (Customized)</span>}
+                Study notes
+                {isNotesCustomEdited && <span className="edited-indicator">edited</span>}
               </>
             )}
           </span>
@@ -62,11 +66,10 @@ export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
       <div className="preview-body">
         {hasInput ? (
           <div id="document-print-area" className="document-sheet">
-            {/* Header for print preview simulation */}
             <div className="document-sheet-header">
-              <span className="sheet-title">StudyPDF Document</span>
+              <span className="sheet-title">StudyPDF</span>
               <span className="sheet-meta">
-                {selectedMode === 'faithful' ? 'Faithful Preservation Mode' : 'Exam Study Notes Mode'}
+                {selectedMode === 'faithful' ? 'Faithful document' : 'Study notes'}
               </span>
             </div>
 
@@ -75,29 +78,49 @@ export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
               dangerouslySetInnerHTML={{ __html: htmlContent }}
             />
 
-            {/* Footer for print preview simulation */}
+            {includeColophon && (
+              <div className="document-colophon">
+                <span>Typeset with StudyPDF</span>
+                <span>Developed by Ebnul Hasan Mahi</span>
+              </div>
+            )}
+
             <div className="document-sheet-footer">
-              <span>StudyPDF &bull; Client-Side Document</span>
-              <span className="sheet-page-indicator">Page 1 of 1</span>
+              <span>StudyPDF &bull; Client-side document</span>
             </div>
           </div>
         ) : (
-          <div className="empty-preview-state">
-            <div className="empty-icon" aria-hidden="true">
-              📑
+          <div className="document-sheet empty-sheet">
+            <div className="empty-paper-topline">
+              <span>StudyPDF</span>
+              <span>Preview / 01</span>
             </div>
-            <h3>Ready for Your Study Documents</h3>
-            <p>
-              Paste or type your ChatGPT or AI explanation on the left (or click <strong>Load Sample</strong>)
-              to see it instantly transformed with typography, GFM tables, code blocks, KaTeX math, and Bengali script.
-            </p>
-            <div className="supported-formats-list">
-              <span className="format-tag">CommonMark</span>
-              <span className="format-tag">GFM Tables</span>
-              <span className="format-tag">Code Blocks</span>
-              <span className="format-tag">KaTeX Math ($E=mc^2$)</span>
-              <span className="format-tag">বাংলা (Bengali)</span>
-              <span className="format-tag">Study Notes Cards</span>
+
+            <div className="empty-preview-state">
+              <div className="empty-document-glyph" aria-hidden="true">
+                <FileTextIcon size={28} />
+                <span className="empty-glyph-rule" />
+              </div>
+              <span className="eyebrow">Your desk is ready</span>
+              <h3>A clean page for clear thinking.</h3>
+              <p>
+                Capture a lecture, reading, or AI explanation in the source panel. StudyPDF sets it in a calm,
+                print-ready document that stays white in every theme.
+              </p>
+              {onLoadSample && (
+                <button type="button" className="text-action" onClick={onLoadSample}>
+                  <PenIcon size={15} />
+                  <span>Open an example document</span>
+                  <ArrowRightIcon size={15} />
+                </button>
+              )}
+            </div>
+
+            <div className="empty-paper-footer">
+              <span>CommonMark</span>
+              <span>GFM tables</span>
+              <span>KaTeX</span>
+              <span>বাংলা</span>
             </div>
           </div>
         )}

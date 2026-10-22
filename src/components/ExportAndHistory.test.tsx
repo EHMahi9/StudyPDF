@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { ExportModal } from './ExportModal';
 import { HistoryDrawer } from './HistoryDrawer';
+import { MarkdownPreview } from './MarkdownPreview';
 import { type StudyDocumentHeader } from '../lib/storage';
 
 describe('ExportModal Component (REQ-PDF)', () => {
@@ -30,7 +31,7 @@ describe('ExportModal Component (REQ-PDF)', () => {
     );
     expect(html).toContain('Export Study Document');
     expect(html).toContain('Save as Vector PDF');
-    expect(html).toContain('Direct Image PDF (Fallback)');
+    expect(html).toContain('Direct Image PDF');
     expect(html).toContain('Open Print Window');
     expect(html).toContain('StudyPDF-Faithful-Algorithms_101');
   });
@@ -45,11 +46,35 @@ describe('ExportModal Component (REQ-PDF)', () => {
         onSaveToHistory={vi.fn()}
       />
     );
-    expect(html).toContain('100% Vector Quality');
-    expect(html).toContain('Selectable &amp; Searchable Text');
-    expect(html).toContain('HarfBuzz Bengali Script');
-    expect(html).toContain('Crisp KaTeX Math');
+    expect(html).toContain('Print-quality typesetting');
+    expect(html).toContain('Selectable, searchable text');
+    expect(html).toContain('Bengali script shaping');
+    expect(html).toContain('Sharp KaTeX mathematics');
     expect(html).toContain('Save as PDF');
+  });
+});
+
+describe('MarkdownPreview colophon (proposed attribution)', () => {
+  it('omits the creator credit by default', () => {
+    const html = renderToString(
+      <MarkdownPreview htmlContent="<p>Hello</p>" hasInput selectedMode="faithful" />
+    );
+    expect(html).not.toContain('document-colophon');
+    expect(html).not.toContain('Developed by Ebnul Hasan Mahi');
+  });
+
+  it('renders the creator colophon only when explicitly enabled', () => {
+    const html = renderToString(
+      <MarkdownPreview
+        htmlContent="<p>Hello</p>"
+        hasInput
+        selectedMode="faithful"
+        includeColophon
+      />
+    );
+    expect(html).toContain('document-colophon');
+    expect(html).toContain('Typeset with StudyPDF');
+    expect(html).toContain('Developed by Ebnul Hasan Mahi');
   });
 });
 

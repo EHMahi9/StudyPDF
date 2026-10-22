@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { type StudyDocumentHeader } from '../lib/storage';
+import { CloseIcon, DownloadIcon, FileTextIcon, LibraryIcon, LockIcon, TrashIcon } from './Icons';
 
 interface HistoryDrawerProps {
   isOpen: boolean;
@@ -42,16 +43,25 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
   };
 
   return (
-    <div className="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="history-drawer-title">
-      <div className="drawer-card history-drawer">
+    <div
+      className="drawer-backdrop"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <aside className="drawer-card history-drawer" role="dialog" aria-modal="true" aria-labelledby="history-drawer-title">
         <div className="drawer-header">
           <div className="drawer-title-group">
-            <span className="drawer-icon" aria-hidden="true">📂</span>
+            <span className="drawer-icon" aria-hidden="true">
+              <LibraryIcon size={20} />
+            </span>
             <div>
-              <h2 id="history-drawer-title" className="drawer-title">Saved Study Notes</h2>
-              <p className="drawer-subtitle">
-                Local History (Max 20) &bull; 100% Client-Side Privacy
-              </p>
+              <span className="eyebrow">Library</span>
+              <h2 id="history-drawer-title" className="drawer-title">
+                Saved Study Notes
+              </h2>
+              <p className="drawer-subtitle">Local history · up to 20 documents</p>
             </div>
           </div>
           <button
@@ -60,7 +70,7 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
             onClick={onClose}
             aria-label="Close history drawer"
           >
-            ✕
+            <CloseIcon size={18} />
           </button>
         </div>
 
@@ -72,7 +82,8 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
             disabled={!hasCurrentDraft}
             title={hasCurrentDraft ? 'Save active input to local history' : 'Type or paste content to save'}
           >
-            💾 Save Current Note
+            <DownloadIcon size={14} />
+            <span>Save Current Note</span>
           </button>
 
           {documents.length > 0 && !confirmClearAll && (
@@ -82,7 +93,7 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
               onClick={() => setConfirmClearAll(true)}
               title="Purge all local documents from browser storage"
             >
-              🗑️ Clear All
+              Clear All
             </button>
           )}
         </div>
@@ -90,22 +101,15 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
         {confirmClearAll && (
           <div className="clear-confirm-banner" role="alert">
             <p>
-              <strong>Delete all saved notes?</strong> This immediately removes all saved documents from this browser. This cannot be undone.
+              <strong>Delete every saved note?</strong> This removes all documents from this browser and
+              cannot be undone.
             </p>
             <div className="confirm-btn-group">
-              <button
-                type="button"
-                className="btn-danger-confirm"
-                onClick={handleClearAllConfirm}
-              >
-                Yes, Delete Everything
+              <button type="button" className="btn-danger-confirm" onClick={handleClearAllConfirm}>
+                Delete everything
               </button>
-              <button
-                type="button"
-                className="btn-secondary-cancel"
-                onClick={() => setConfirmClearAll(false)}
-              >
-                Cancel
+              <button type="button" className="btn-secondary-cancel" onClick={() => setConfirmClearAll(false)}>
+                Keep notes
               </button>
             </div>
           </div>
@@ -114,15 +118,18 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
         <div className="drawer-body">
           {documents.length === 0 ? (
             <div className="empty-history-state">
-              <div className="empty-icon" aria-hidden="true">📝</div>
+              <span className="empty-history-icon" aria-hidden="true">
+                <FileTextIcon size={26} />
+              </span>
               <h3>No Saved Documents Yet</h3>
               <p>
-                When you export notes or click <strong>Save Current Note</strong>, your study notes will be saved locally in your browser session.
+                Export a document or choose <strong>Save Current Note</strong>. Saved notes stay in this
+                browser.
               </p>
             </div>
           ) : (
             <ul className="history-list" aria-label="List of saved study documents">
-              {documents.map((doc) => {
+              {documents.map((doc, index) => {
                 const dateStr = new Date(doc.updatedAt).toLocaleDateString(undefined, {
                   month: 'short',
                   day: 'numeric',
@@ -132,6 +139,9 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
 
                 return (
                   <li key={doc.id} className="history-item">
+                    <span className="history-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                     <div className="history-item-info">
                       <div className="history-item-top">
                         <span className={`item-mode-pill ${doc.mode}`}>
@@ -162,7 +172,7 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
                         title="Delete this document"
                         aria-label={`Delete ${doc.title}`}
                       >
-                        🗑️
+                        <TrashIcon size={15} />
                       </button>
                     </div>
                   </li>
@@ -174,10 +184,13 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
 
         <div className="drawer-footer">
           <p className="privacy-notice">
-            🔒 <strong>Zero Cloud Sync:</strong> All documents stay strictly inside your local browser storage. Clearing browser data or clicking &quot;Clear All&quot; removes them completely.
+            <LockIcon size={14} />
+            <span>
+              <strong>On this device only.</strong> Clearing browser data removes local history completely.
+            </span>
           </p>
         </div>
-      </div>
+      </aside>
     </div>
   );
 };
