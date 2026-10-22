@@ -8,14 +8,49 @@ import {
   extractDocumentTitle,
   type StudyDocumentHeader,
 } from './lib/storage';
+import { SAMPLE_CHATGPT_RESPONSE } from './lib/sample';
 import { InputWorkspace } from './components/InputWorkspace';
 import { MarkdownPreview } from './components/MarkdownPreview';
 import { ExportModal } from './components/ExportModal';
 import { HistoryDrawer } from './components/HistoryDrawer';
+import { AboutModal } from './components/AboutModal';
+import BrandMark from './components/BrandMark';
+import {
+  ChevronRightIcon,
+  DownloadIcon,
+  EditorIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+  InfoIcon,
+  LibraryIcon,
+  LockIcon,
+  MoonIcon,
+  SplitIcon,
+  SunIcon,
+} from './components/Icons';
 
 type ExportMode = 'faithful' | 'notes';
 type ViewMode = 'split' | 'editor' | 'preview';
 type EditorTab = 'source' | 'review';
+type Theme = 'light' | 'dark';
+
+const CREATOR = {
+  name: 'Ebnul Hasan Mahi',
+  portfolio: 'https://www.ebnulhasanmahi.me/',
+  github: 'https://github.com/EHMahi9',
+  linkedin: 'https://www.linkedin.com/in/ebnul-hasan-mahi-580b07395/',
+};
+
+function getInitialTheme(): Theme {
+  if (typeof document !== 'undefined') {
+    const current = document.documentElement.getAttribute('data-theme');
+    if (current === 'light' || current === 'dark') return current;
+  }
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return 'light';
+}
 
 function App() {
   const [selectedMode, setSelectedMode] = useState<ExportMode>('faithful');
@@ -27,13 +62,51 @@ function App() {
   const [customNotesMarkdown, setCustomNotesMarkdown] = useState<string | null>(null);
   const [activeEditorTab, setActiveEditorTab] = useState<EditorTab>('source');
 
-  // Modal and Drawer states
+  // Modal and drawer states
   const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
   const [isHistoryDrawerOpen, setIsHistoryDrawerOpen] = useState<boolean>(false);
+  const [isAboutOpen, setIsAboutOpen] = useState<boolean>(false);
   const [documents, setDocuments] = useState<StudyDocumentHeader[]>([]);
   const [activeDocId, setActiveDocId] = useState<string | null>(null);
+  const [includeColophon, setIncludeColophon] = useState<boolean>(false);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   const storage = useMemo(() => getDocumentStorage(), []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem('studypdf-theme', theme);
+    } catch {
+      // Theme still applies for this session when storage is unavailable.
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    themeMeta?.setAttribute('content', theme === 'dark' ? '#0c1210' : '#f3f1ea');
+  }, [theme]);
+
+  useEffect(() => {
+    if (!isAboutOpen && !isExportModalOpen && !isHistoryDrawerOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (isExportModalOpen) setIsExportModalOpen(false);
+      else if (isHistoryDrawerOpen) setIsHistoryDrawerOpen(false);
+      else if (isAboutOpen) setIsAboutOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isAboutOpen, isExportModalOpen, isHistoryDrawerOpen]);
+
+  // Keep the workspace still while a modal or drawer is open.
+  useEffect(() => {
+    if (!isAboutOpen && !isExportModalOpen && !isHistoryDrawerOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isAboutOpen, isExportModalOpen, isHistoryDrawerOpen]);
 
   // Refresh saved documents list
   const refreshDocuments = useCallback(async () => {
@@ -94,12 +167,15 @@ function App() {
     return parseMarkdownToHtml(activePreviewMarkdown);
   }, [activePreviewMarkdown]);
 
-  // Document Title derived from content
+  // Document title derived from content
   const documentTitle = useMemo(() => {
     return extractDocumentTitle(activePreviewMarkdown);
   }, [activePreviewMarkdown]);
 
-  // Handle switching modes
+  const displayTitle = documentTitle || 'Untitled study document';
+  const hasInput = rawText.trim().length > 0;
+  const isNotesCustomEdited = customNotesMarkdown !== null;
+
   const handleSelectMode = (mode: ExportMode) => {
     setSelectedMode(mode);
     if (mode === 'notes' && rawText.trim().length > 0) {
@@ -125,6 +201,19 @@ function App() {
     }
   };
 
+  const handleLoadSample = () => {
+    setRawText(SAMPLE_CHATGPT_RESPONSE);
+    setSelectedMode('faithful');
+    setCustomNotesMarkdown(null);
+    setActiveEditorTab('source');
+    setActiveDocId(null);
+  };
+
+  const openExport = () => {
+    if (!hasInput) return;
+    setIsExportModalOpen(true);
+  };
+
   // Save current active document to history
   const handleSaveToHistory = async () => {
     if (!rawText.trim()) return;
@@ -132,7 +221,7 @@ function App() {
     const words = activePreviewMarkdown.trim().split(/\s+/).filter(Boolean).length;
     const saved = await storage.saveDocument({
       id: activeDocId || undefined,
-      title: documentTitle,
+      title: documentTitle || 'Untitled study document',
       sourceText: rawText,
       processedMarkdown: activePreviewMarkdown,
       mode: selectedMode === 'faithful' ? 'faithful' : 'study-notes',
@@ -172,181 +261,259 @@ function App() {
     await refreshDocuments();
   };
 
-  // Clear all documents from history (REQ-STO-05)
+  // Clear all documents from history
   const handleClearAllDocuments = async () => {
     await storage.clearAllDocuments();
     setActiveDocId(null);
     await refreshDocuments();
   };
 
-  const hasInput = rawText.trim().length > 0;
-  const isNotesCustomEdited = customNotesMarkdown !== null;
-
   return (
-    <div className="app-container">
-      <header className="app-header">
-        <div className="header-brand">
-          <div className="logo-badge" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-              <polyline points="10 9 9 9 8 9" />
-            </svg>
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand-lockup" aria-label="StudyPDF — academic workspace">
+            <BrandMark size={38} />
+            <div className="brand-copy">
+              <span className="brand-name">StudyPDF</span>
+              <span className="brand-subtitle">Academic workspace</span>
+            </div>
           </div>
-          <div>
-            <h1 className="brand-title">StudyPDF</h1>
-            <p className="brand-tagline">Transform Copied ChatGPT Responses into Academic PDFs</p>
+
+          <div className="topbar-context">
+            <span className="privacy-indicator">
+              <span className="privacy-dot" aria-hidden="true" />
+              On-device session
+            </span>
+            <span className="context-divider" aria-hidden="true" />
+            <span className="context-caption">Nothing is uploaded</span>
           </div>
-        </div>
 
-        <div className="header-actions">
-          <button
-            type="button"
-            className="header-history-btn"
-            onClick={() => setIsHistoryDrawerOpen(true)}
-            title="Open saved study documents"
-          >
-            📂 Saved Notes <span className="badge-count">{documents.length}</span>
-          </button>
-
-          {hasInput && (
+          <div className="topbar-actions">
             <button
               type="button"
-              className="header-export-btn"
-              onClick={() => setIsExportModalOpen(true)}
-              title="Export as PDF"
+              className="icon-button"
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
             >
-              📥 Export PDF
+              {theme === 'light' ? <MoonIcon size={17} /> : <SunIcon size={17} />}
             </button>
-          )}
 
-          <span className="phase-badge">Phase 3: Vector PDF &amp; Storage</span>
+            <button
+              type="button"
+              className="topbar-quiet"
+              onClick={() => setIsAboutOpen(true)}
+              aria-label="About StudyPDF"
+              title="About StudyPDF"
+            >
+              <InfoIcon size={16} />
+              <span>About</span>
+            </button>
+
+            <button
+              type="button"
+              className="topbar-quiet"
+              onClick={() => setIsHistoryDrawerOpen(true)}
+              aria-label="Open saved study documents"
+              title="Open saved study documents"
+            >
+              <LibraryIcon size={16} />
+              <span>Library</span>
+              {documents.length > 0 && <span className="badge-count">{documents.length}</span>}
+            </button>
+
+            <button
+              type="button"
+              className="topbar-export"
+              onClick={openExport}
+              disabled={!hasInput}
+              title={hasInput ? 'Export as PDF' : 'Add a source document to export'}
+            >
+              <DownloadIcon size={16} />
+              <span>Export PDF</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Mode & Workspace Control Bar */}
-      <div className="control-bar">
-        <div className="mode-selector-group" role="tablist" aria-label="Export Mode Selection">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedMode === 'faithful'}
-            className={`mode-tab ${selectedMode === 'faithful' ? 'active' : ''}`}
-            onClick={() => handleSelectMode('faithful')}
-            title="Preserve exact source wording and structure verbatim"
-          >
-            <span className="tab-pill">Mode 1</span>
-            <span>Faithful PDF</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedMode === 'notes'}
-            className={`mode-tab ${selectedMode === 'notes' ? 'active' : ''}`}
-            onClick={() => handleSelectMode('notes')}
-            title="Reorganize into executive takeaways, glossary, checklists, and preserved source"
-          >
-            <span className="tab-pill">Mode 2</span>
-            <span>Study Notes</span>
-          </button>
+      <main className="app-main">
+        <div className="workspace-bar">
+          <div className="document-identity">
+            <span className="workspace-overline">
+              Workspace <ChevronRightIcon size={11} /> Draft
+            </span>
+            <h1 className="document-title" title={displayTitle}>
+              {displayTitle}
+            </h1>
+          </div>
+
+          <div className="mode-switcher" role="tablist" aria-label="Export Mode Selection">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedMode === 'faithful'}
+              className={`mode-tab ${selectedMode === 'faithful' ? 'active' : ''}`}
+              onClick={() => handleSelectMode('faithful')}
+              title="Preserve exact source wording and structure verbatim"
+            >
+              <span className="mode-index">Mode 1</span>
+              <span className="mode-copy">
+                <span className="mode-name">Faithful PDF</span>
+                <span className="mode-description">Preserve every word</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedMode === 'notes'}
+              className={`mode-tab ${selectedMode === 'notes' ? 'active' : ''}`}
+              onClick={() => handleSelectMode('notes')}
+              title="Reorganize into takeaways, glossary, checklists, and preserved source"
+            >
+              <span className="mode-index">Mode 2</span>
+              <span className="mode-copy">
+                <span className="mode-name">Study Notes</span>
+                <span className="mode-description">Shape for revision</span>
+              </span>
+            </button>
+          </div>
+
+          <div className="view-controls">
+            <span className="control-label">View</span>
+            <div className="view-selector-group" role="group" aria-label="Workspace View Layout">
+              <button
+                type="button"
+                className={`view-btn ${viewMode === 'split' ? 'active' : ''}`}
+                onClick={() => setViewMode('split')}
+                aria-label="Split view"
+                title="Split view (editor and preview)"
+              >
+                <SplitIcon size={15} />
+                <span>Split</span>
+              </button>
+              <button
+                type="button"
+                className={`view-btn ${viewMode === 'editor' ? 'active' : ''}`}
+                onClick={() => setViewMode('editor')}
+                aria-label="Editor only"
+                title="Editor only"
+              >
+                <EditorIcon size={15} />
+                <span>Editor</span>
+              </button>
+              <button
+                type="button"
+                className={`view-btn ${viewMode === 'preview' ? 'active' : ''}`}
+                onClick={() => setViewMode('preview')}
+                aria-label="Preview only"
+                title="Preview only"
+              >
+                <EyeIcon size={15} />
+                <span>Preview</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="view-selector-group" role="group" aria-label="Workspace View Layout">
-          <button
-            type="button"
-            className={`view-btn ${viewMode === 'split' ? 'active' : ''}`}
-            onClick={() => setViewMode('split')}
-            title="Split view (Editor and Preview side-by-side)"
-          >
-            ◫ Split
-          </button>
-          <button
-            type="button"
-            className={`view-btn ${viewMode === 'editor' ? 'active' : ''}`}
-            onClick={() => setViewMode('editor')}
-            title="Editor only"
-          >
-            ✎ Editor
-          </button>
-          <button
-            type="button"
-            className={`view-btn ${viewMode === 'preview' ? 'active' : ''}`}
-            onClick={() => setViewMode('preview')}
-            title="Preview only"
-          >
-            👁 Preview
-          </button>
+        <div className={`workspace-grid view-${viewMode}`}>
+          {(viewMode === 'split' || viewMode === 'editor') && (
+            <section className="workspace-pane editor-pane" aria-label="Input Workspace">
+              <InputWorkspace
+                rawText={rawText}
+                onTextChange={handleRawTextChange}
+                normalizationResult={normalizationResult}
+                autoNormalize={autoNormalize}
+                onToggleNormalize={setAutoNormalize}
+                selectedMode={selectedMode}
+                notesText={activeNotesMarkdown}
+                onNotesTextChange={handleNotesTextChange}
+                isNotesCustomEdited={isNotesCustomEdited}
+                onResetNotes={handleResetNotes}
+                activeEditorTab={activeEditorTab}
+                onSelectEditorTab={setActiveEditorTab}
+                notesStats={studyNotesStats}
+              />
+            </section>
+          )}
+
+          {(viewMode === 'split' || viewMode === 'preview') && (
+            <section className="workspace-pane preview-pane" aria-label="Live Preview">
+              <MarkdownPreview
+                htmlContent={sanitizedHtml}
+                hasInput={hasInput}
+                selectedMode={selectedMode}
+                isNotesCustomEdited={isNotesCustomEdited}
+                onLoadSample={handleLoadSample}
+                includeColophon={includeColophon}
+              />
+            </section>
+          )}
         </div>
-      </div>
-
-      {/* Main Dual Workspace */}
-      <main className={`workspace-grid view-${viewMode}`}>
-        {(viewMode === 'split' || viewMode === 'editor') && (
-          <section className="workspace-pane editor-pane" aria-label="Input Workspace">
-            <InputWorkspace
-              rawText={rawText}
-              onTextChange={handleRawTextChange}
-              normalizationResult={normalizationResult}
-              autoNormalize={autoNormalize}
-              onToggleNormalize={setAutoNormalize}
-              selectedMode={selectedMode}
-              notesText={activeNotesMarkdown}
-              onNotesTextChange={handleNotesTextChange}
-              isNotesCustomEdited={isNotesCustomEdited}
-              onResetNotes={handleResetNotes}
-              activeEditorTab={activeEditorTab}
-              onSelectEditorTab={setActiveEditorTab}
-              notesStats={studyNotesStats}
-            />
-          </section>
-        )}
-
-        {(viewMode === 'split' || viewMode === 'preview') && (
-          <section className="workspace-pane preview-pane" aria-label="Live Preview">
-            <MarkdownPreview
-              htmlContent={sanitizedHtml}
-              hasInput={hasInput}
-              selectedMode={selectedMode}
-              isNotesCustomEdited={isNotesCustomEdited}
-              onOpenExport={() => setIsExportModalOpen(true)}
-            />
-          </section>
-        )}
       </main>
 
       <footer className="app-footer">
-        <div className="footer-content">
-          <p>
-            StudyPDF &bull; 100% Client-Side Processing &bull; Zero Backend &bull; No External AI APIs &bull; Privacy-Guaranteed
-          </p>
-          <p className="footer-subtext">
-            CommonMark &bull; GFM Tables &bull; Code Blocks &bull; KaTeX ($E=mc^2$) &bull; বাংলা হরফ বিন্যাস &bull; IndexedDB Local History
-          </p>
+        <div className="footer-byline">
+          <span className="maker-mark" aria-hidden="true">
+            EH
+          </span>
+          <span className="footer-credit">
+            Developed by{' '}
+            <a href={CREATOR.portfolio} target="_blank" rel="noopener noreferrer" title="Portfolio">
+              {CREATOR.name}
+            </a>
+          </span>
+          <span className="footer-divider" aria-hidden="true" />
+          <nav className="footer-links" aria-label="Creator links">
+            <a href={CREATOR.portfolio} target="_blank" rel="noopener noreferrer" title="Portfolio">
+              Portfolio <ExternalLinkIcon size={11} />
+            </a>
+            <a href={CREATOR.github} target="_blank" rel="noopener noreferrer" title="GitHub">
+              GitHub <ExternalLinkIcon size={11} />
+            </a>
+            <a href={CREATOR.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn — provisional placeholder">
+              LinkedIn <ExternalLinkIcon size={11} />
+            </a>
+          </nav>
+        </div>
+
+        <div className="footer-meta">
+          <span className="local-note">
+            <LockIcon size={12} />
+            Local-first. Nothing leaves this device.
+          </span>
+          <span className="proposed-label" title="Exploratory visual direction awaiting approval">
+            Brand study · PROPOSED — UNAPPROVED
+          </span>
         </div>
       </footer>
 
-      {/* Export Modal */}
-      <ExportModal
-        isOpen={isExportModalOpen}
-        onClose={() => setIsExportModalOpen(false)}
-        documentTitle={documentTitle}
-        selectedMode={selectedMode}
-        onSaveToHistory={handleSaveToHistory}
-      />
+      {isExportModalOpen && (
+        <ExportModal
+          isOpen={isExportModalOpen}
+          onClose={() => setIsExportModalOpen(false)}
+          documentTitle={documentTitle}
+          selectedMode={selectedMode}
+          onSaveToHistory={handleSaveToHistory}
+          includeColophon={includeColophon}
+          onIncludeColophonChange={setIncludeColophon}
+        />
+      )}
 
-      {/* History Drawer */}
-      <HistoryDrawer
-        isOpen={isHistoryDrawerOpen}
-        onClose={() => setIsHistoryDrawerOpen(false)}
-        documents={documents}
-        onLoadDocument={handleLoadDocument}
-        onDeleteDocument={handleDeleteDocument}
-        onClearAll={handleClearAllDocuments}
-        onSaveCurrentDraft={handleSaveToHistory}
-        hasCurrentDraft={hasInput}
-      />
+      {isHistoryDrawerOpen && (
+        <HistoryDrawer
+          isOpen={isHistoryDrawerOpen}
+          onClose={() => setIsHistoryDrawerOpen(false)}
+          documents={documents}
+          onLoadDocument={handleLoadDocument}
+          onDeleteDocument={handleDeleteDocument}
+          onClearAll={handleClearAllDocuments}
+          onSaveCurrentDraft={handleSaveToHistory}
+          hasCurrentDraft={hasInput}
+        />
+      )}
+
+      {isAboutOpen && <AboutModal onClose={() => setIsAboutOpen(false)} />}
     </div>
   );
 }
