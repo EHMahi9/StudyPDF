@@ -261,7 +261,7 @@ export function transformToStudyNotesMarkdown(source: string): string {
   const sections: string[] = [];
 
   // Header Title
-  sections.push(`# 📖 ${structure.title} (Study Notes)`);
+  sections.push(`# ${structure.title} (Study Notes)`);
 
   // Heuristic Disclaimer Notice
   sections.push(
@@ -270,7 +270,7 @@ export function transformToStudyNotesMarkdown(source: string): string {
 
   // Section 1: Executive Summary & Core Takeaways
   if (structure.takeaways.length > 0) {
-    sections.push(`## 🎯 Core Takeaways & Key Concepts`);
+    sections.push(`## Core Takeaways & Key Concepts`);
     for (const takeaway of structure.takeaways) {
       sections.push(`- **Key Idea:** ${takeaway}`);
     }
@@ -278,7 +278,7 @@ export function transformToStudyNotesMarkdown(source: string): string {
 
   // Section 2: Terminology & Definitions Glossary
   if (structure.definitions.length > 0) {
-    sections.push(`## 📚 Key Definitions & Glossary`);
+    sections.push(`## Key Definitions & Glossary`);
     for (const def of structure.definitions) {
       sections.push(`- **${def.term}**: ${def.definition}`);
     }
@@ -286,22 +286,21 @@ export function transformToStudyNotesMarkdown(source: string): string {
 
   // Section 3: Critical Rules & Important Callouts
   if (structure.callouts.length > 0) {
-    sections.push(`## 💡 Critical Rules & Exam Tips`);
+    sections.push(`## Critical Rules & Exam Tips`);
     for (const callout of structure.callouts) {
-      const emoji = callout.type === 'important' ? '🚨' : callout.type === 'warning' ? '⚠️' : '💡';
-      sections.push(`> ${emoji} **${callout.title}:** ${callout.content}`);
+      sections.push(`> **${callout.title}:** ${callout.content}`);
     }
   }
 
   // Section 4: Quick Revision Checklist
   if (structure.checklist.length > 0) {
-    sections.push(`## ✅ Exam Revision Checklist`);
+    sections.push(`## Exam Revision Checklist`);
     for (const item of structure.checklist) {
       sections.push(`- [ ] ${item}`);
     }
   } else if (structure.definitions.length > 0) {
     // Generate synthetic checklist from definitions if no explicit checklist existed
-    sections.push(`## ✅ Exam Revision Checklist`);
+    sections.push(`## Exam Revision Checklist`);
     for (const def of structure.definitions.slice(0, 5)) {
       sections.push(`- [ ] Understand and be able to define **${def.term}**.`);
     }
@@ -309,13 +308,13 @@ export function transformToStudyNotesMarkdown(source: string): string {
 
   // Section 5: Detailed Content, Comparisons & Code
   if (structure.bodyMarkdown) {
-    sections.push(`## 📝 Detailed Study Content & Reference`);
+    sections.push(`## Detailed Study Content & Reference`);
     sections.push(structure.bodyMarkdown);
   }
 
   // Section 6: Full Original Source Preservation (Verbatim Archive)
   sections.push(`---`);
-  sections.push(`## 🗄️ Original Source Reference (Verbatim Archive)`);
+  sections.push(`## Original Source Reference (Verbatim Archive)`);
   sections.push(
     `*The complete source text is preserved below to ensure zero information is lost:*\n\n<details open>\n<summary><strong>View Original Copied Source</strong></summary>\n\n\`\`\`markdown\n${structure.originalSource.trim()}\n\`\`\`\n\n</details>`
   );

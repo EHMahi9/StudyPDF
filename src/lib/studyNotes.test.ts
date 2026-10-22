@@ -81,7 +81,7 @@ Binary Search is a divide-and-conquer algorithm that finds the position of a tar
 - **Queue**: FIFO collection.`;
 
     const markdown = transformToStudyNotesMarkdown(inputWithoutChecklist);
-    expect(markdown).toContain('## ✅ Exam Revision Checklist');
+    expect(markdown).toContain('## Exam Revision Checklist');
     expect(markdown).toContain('Understand and be able to define **Stack**');
     expect(markdown).toContain('Understand and be able to define **Queue**');
   });
