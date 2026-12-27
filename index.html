@@ -3,35 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f3f1ea" />
     <meta
       name="description"
       content="StudyPDF is a calm, local-first study desk for turning lecture notes and AI responses into clean, print-ready academic documents."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="StudyPDF — A calm, local-first study desk" />
+    <meta
+      property="og:description"
+      content="Turn lecture notes, formulas, and AI transcripts into beautifully typeset, print-ready documents locally."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StudyPDF — A calm, local-first study desk" />
+    <meta
+      name="twitter:description"
+      content="Turn lecture notes, formulas, and AI transcripts into beautifully typeset, print-ready documents locally."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>StudyPDF — A calm, local-first study desk</title>
-    <script>
-      // Resolve the shell theme before first paint to avoid a light flash.
-      (function () {
-        try {
-          var stored = localStorage.getItem('studypdf-theme');
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.style.colorScheme = theme;
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c1210' : '#f3f1ea');
-        } catch (error) {
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
-      })();
-    </script>
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="root"></div>

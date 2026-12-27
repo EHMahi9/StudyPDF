@@ -52,6 +52,9 @@ marked.use({
             displayMode: true,
             throwOnError: false,
             strict: false,
+            trust: false,
+            maxExpand: 200,
+            maxSize: 12,
           });
           return `<div class="math-block" aria-label="Display math formula">${rendered}</div>\n`;
         } catch {
@@ -73,8 +76,8 @@ marked.use({
         // Skip block math starting with $$
         if (src.startsWith('$$')) return;
 
-        // Matches $...$ (ensuring opening is not followed by space and closing is not preceded by space)
-        const matchDollar = src.match(/^\$([^\s$](?:[\s\S]*?[^\s$])?)\$(?!\d)/);
+        // Matches $...$ (ensuring opening is not followed by space and closing is not preceded by space, and non-greedy within single math delimiters)
+        const matchDollar = src.match(/^\$([^\s$](?:[^$]*?[^\s$])?)\$(?!\d)/);
         if (matchDollar) {
           return {
             type: 'inlineMath',
@@ -100,6 +103,9 @@ marked.use({
             displayMode: false,
             throwOnError: false,
             strict: false,
+            trust: false,
+            maxExpand: 200,
+            maxSize: 12,
           });
           return `<span class="math-inline" aria-label="Inline math formula">${rendered}</span>`;
         } catch {
@@ -111,18 +117,35 @@ marked.use({
 });
 
 // Robust DOMPurify instance resolution across browser & test environments
-const purifyInstance = typeof DOMPurify === 'function' && typeof window !== 'undefined'
-  ? DOMPurify(window)
-  : DOMPurify;
+let cachedPurifyInstance: any = null;
 
-// Configure DOMPurify hook to ensure all external links are secure
-if (purifyInstance && typeof purifyInstance.addHook === 'function') {
-  purifyInstance.addHook('afterSanitizeAttributes', (node) => {
-    if (node.tagName === 'A') {
-      node.setAttribute('target', '_blank');
-      node.setAttribute('rel', 'noopener noreferrer');
-    }
-  });
+function getPurify(): any {
+  if (cachedPurifyInstance && typeof cachedPurifyInstance.sanitize === 'function') {
+    return cachedPurifyInstance;
+  }
+  if (typeof DOMPurify === 'function' && typeof window !== 'undefined') {
+    cachedPurifyInstance = DOMPurify(window);
+  } else {
+    cachedPurifyInstance = DOMPurify;
+  }
+  if (cachedPurifyInstance && typeof cachedPurifyInstance.addHook === 'function') {
+    cachedPurifyInstance.addHook('afterSanitizeAttributes', (node: Element) => {
+      if (node.tagName === 'A') {
+        const href = node.getAttribute('href') || '';
+        if (!href.startsWith('#')) {
+          node.setAttribute('target', '_blank');
+          node.setAttribute('rel', 'noopener noreferrer');
+        }
+      } else if (node.tagName === 'INPUT') {
+        if ((node.getAttribute('type') || '').toLowerCase() !== 'checkbox') {
+          node.remove();
+          return;
+        }
+        node.setAttribute('disabled', '');
+      }
+    });
+  }
+  return cachedPurifyInstance;
 }
 
 /**
@@ -142,7 +165,8 @@ export function parseMarkdownToHtml(markdown: string): string {
     const rawHtml = marked.parse(markdown, { async: false }) as string;
 
     // 2. Strictly sanitize with DOMPurify with HTML, MathML, and SVG enabled for KaTeX
-    const cleanHtml = purifyInstance.sanitize(rawHtml, {
+    const purify = getPurify();
+    const cleanHtml = purify.sanitize(rawHtml, {
       USE_PROFILES: { html: true, mathMl: true, svg: true },
       ALLOWED_TAGS: [
         // Standard typography

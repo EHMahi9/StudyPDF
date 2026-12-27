@@ -23,86 +23,88 @@
 }
 
 :root {
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Nirmala UI',
-    'Noto Sans Bengali', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Nirmala UI',
+    'Noto Sans Bengali', sans-serif;
   --font-serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Nirmala UI',
     'Noto Serif Bengali', serif;
   --font-mono: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
 
-  /* Shell — light */
-  --shell-bg: #f3f1ea;
-  --shell-bg-deep: #ece9e0;
-  --surface: #fbfaf6;
+  /* Shell — light (Oxford Navy & Slate palette) */
+  --shell-bg: #f8fafc;
+  --shell-bg-deep: #f1f5f9;
+  --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-subtle: #efede6;
-  --surface-muted: #f6f4ee;
-  --border: #ddd8cc;
-  --border-strong: #c8c2b4;
-  --text: #18231f;
-  --text-secondary: #566159;
-  --text-muted: #68736c;
-  --accent: #145c4c;
-  --accent-strong: #0e4a3d;
-  --accent-soft: #e3eee9;
+  --surface-subtle: #f8fafc;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #6d5dfb;
+  --accent-strong: #5b4de0;
+  --accent-soft: #ede9fe;
   --accent-contrast: #ffffff;
-  --gold: #a9793c;
-  --gold-soft: #f1e7d7;
-  --danger: #ad4139;
-  --danger-soft: #f7eae7;
-  --success: #2b6b50;
-  --focus-ring: rgba(20, 92, 76, 0.3);
-  --canvas-bg: #e9e5db;
-  --canvas-dot: rgba(86, 97, 89, 0.24);
-  --overlay: rgba(14, 21, 18, 0.56);
-  --shadow-xs: 0 1px 2px rgba(24, 35, 31, 0.06);
-  --shadow-panel: 0 1px 2px rgba(24, 35, 31, 0.04), 0 14px 40px -28px rgba(24, 35, 31, 0.34);
-  --shadow-paper: 0 1px 2px rgba(24, 35, 31, 0.08), 0 24px 60px -24px rgba(24, 35, 31, 0.28);
-  --brand-tile: #145c4c;
-  --brand-paper: #fdfcf7;
-  --brand-fold: #c9ded6;
-  --brand-line: #145c4c;
-  --brand-baseline: #95b8ab;
-  --brand-accent: #d8b278;
-  --scrollbar-thumb: #c8c2b4;
+  --accent-secondary: #3b82f6;
+  --gold: #d97706;
+  --gold-soft: #fef3c7;
+  --danger: #ef4444;
+  --danger-soft: #fef2f2;
+  --success: #13bb87;
+  --focus-ring: rgba(109, 93, 251, 0.35);
+  --canvas-bg: #f1f5f9;
+  --canvas-dot: rgba(100, 116, 139, 0.15);
+  --overlay: rgba(15, 23, 42, 0.5);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-panel: 0 1px 3px rgba(15, 23, 42, 0.06), 0 12px 32px -16px rgba(15, 23, 42, 0.12);
+  --shadow-paper: 0 1px 3px rgba(15, 23, 42, 0.08), 0 20px 48px -16px rgba(15, 23, 42, 0.16);
+  --brand-tile: #0f172a;
+  --brand-paper: #ffffff;
+  --brand-fold: #c7d2fe;
+  --brand-line: #6d5dfb;
+  --brand-baseline: #94a3b8;
+  --brand-accent: #3b82f6;
+  --scrollbar-thumb: #cbd5e1;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  /* Shell — dark. The document paper intentionally does not inherit these. */
-  --shell-bg: #0c1210;
-  --shell-bg-deep: #0a0f0d;
-  --surface: #131b18;
-  --surface-raised: #18211d;
-  --surface-subtle: #1a2420;
-  --surface-muted: #0f1714;
-  --border: #29362f;
-  --border-strong: #3c4b43;
-  --text: #eef1ec;
-  --text-secondary: #aab5ae;
-  --text-muted: #8a968f;
-  --accent: #7dc7b5;
-  --accent-strong: #9cdccb;
-  --accent-soft: #18332b;
-  --accent-contrast: #081713;
-  --gold: #d4af7c;
-  --gold-soft: #2c2419;
-  --danger: #f19b91;
-  --danger-soft: #351e1c;
-  --success: #74c39f;
-  --focus-ring: rgba(125, 199, 181, 0.34);
-  --canvas-bg: #090f0d;
-  --canvas-dot: rgba(154, 185, 173, 0.14);
-  --overlay: rgba(2, 6, 5, 0.7);
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.02), 0 18px 46px -30px rgba(0, 0, 0, 0.82);
-  --shadow-paper: 0 2px 3px rgba(0, 0, 0, 0.28), 0 30px 80px -20px rgba(0, 0, 0, 0.8);
-  --brand-tile: #1b6a58;
-  --brand-paper: #fdfcf7;
-  --brand-fold: #c4dbd2;
-  --brand-line: #145c4c;
-  --brand-baseline: #8caf9f;
-  --brand-accent: #d8b278;
-  --scrollbar-thumb: #3b4841;
+  /* Shell — dark (Oxford Navy, Midnight & Indigo palette). The document paper intentionally does not inherit these. */
+  --shell-bg: #0b1020;
+  --shell-bg-deep: #070a14;
+  --surface: #131b2f;
+  --surface-raised: #1e293b;
+  --surface-subtle: #1a2238;
+  --surface-muted: #0f172a;
+  --border: #24324f;
+  --border-strong: #334155;
+  --text: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #6d5dfb;
+  --accent-strong: #5b4de0;
+  --accent-soft: rgba(109, 93, 251, 0.18);
+  --accent-contrast: #ffffff;
+  --accent-secondary: #3b82f6;
+  --gold: #f59e0b;
+  --gold-soft: #2c2214;
+  --danger: #f87171;
+  --danger-soft: #381a1a;
+  --success: #13bb87;
+  --focus-ring: rgba(109, 93, 251, 0.4);
+  --canvas-bg: #0b1020;
+  --canvas-dot: rgba(148, 163, 184, 0.12);
+  --overlay: rgba(11, 16, 32, 0.7);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+  --shadow-paper: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 72px -16px rgba(0, 0, 0, 0.75);
+  --brand-tile: #131b2f;
+  --brand-paper: #ffffff;
+  --brand-fold: #4338ca;
+  --brand-line: #6d5dfb;
+  --brand-baseline: #64748b;
+  --brand-accent: #3b82f6;
+  --scrollbar-thumb: #334155;
   color-scheme: dark;
 }
 
@@ -127,8 +129,8 @@ html {
 body {
   background-color: var(--shell-bg);
   background-image:
-    radial-gradient(900px 480px at 6% -10%, rgba(255, 255, 255, 0.5), transparent 62%),
-    radial-gradient(800px 500px at 96% 3%, rgba(20, 92, 76, 0.045), transparent 65%);
+    radial-gradient(900px 480px at 6% -10%, rgba(255, 255, 255, 0.8), transparent 62%),
+    radial-gradient(800px 500px at 96% 3%, rgba(109, 93, 251, 0.04), transparent 65%);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -140,8 +142,8 @@ body {
 
 :root[data-theme='dark'] body {
   background-image:
-    radial-gradient(1000px 520px at 8% -12%, rgba(125, 199, 181, 0.055), transparent 62%),
-    radial-gradient(900px 560px at 98% 1%, rgba(160, 126, 72, 0.035), transparent 65%);
+    radial-gradient(1000px 520px at 8% -12%, rgba(109, 93, 251, 0.08), transparent 62%),
+    radial-gradient(900px 560px at 98% 1%, rgba(59, 130, 246, 0.05), transparent 65%);
 }
 
 #root {

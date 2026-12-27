@@ -1,13 +1,23 @@
 import React, { useState } from 'react';
-import { ArrowRightIcon, EyeIcon, FileTextIcon, PageIcon, PenIcon } from './Icons';
+import {
+  ArrowRightIcon,
+  ChevronLeftIcon,
+  DownloadIcon,
+  EyeIcon,
+  FileTextIcon,
+  PageIcon,
+  PenIcon,
+} from './Icons';
 
 interface MarkdownPreviewProps {
   htmlContent: string;
   hasInput: boolean;
-  selectedMode: 'faithful' | 'notes';
+  selectedMode: 'faithful' | 'notes' | 'clean-doc' | 'exam-revision';
   isNotesCustomEdited?: boolean;
   onLoadSample?: () => void;
   includeColophon?: boolean;
+  onBackToEditor?: () => void;
+  onOpenExport?: () => void;
 }
 
 export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
@@ -17,8 +27,36 @@ export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
   isNotesCustomEdited,
   onLoadSample,
   includeColophon = false,
+  onBackToEditor,
+  onOpenExport,
 }) => {
   const [printLayoutPreview, setPrintLayoutPreview] = useState<boolean>(false);
+
+  const getPresetLabel = () => {
+    switch (selectedMode) {
+      case 'faithful':
+        return 'Faithful';
+      case 'clean-doc':
+        return 'Clean document';
+      case 'notes':
+        return 'Study notes';
+      case 'exam-revision':
+        return 'Exam revision';
+    }
+  };
+
+  const getSheetMeta = () => {
+    switch (selectedMode) {
+      case 'faithful':
+        return 'Faithful document';
+      case 'clean-doc':
+        return 'Clean document';
+      case 'notes':
+        return 'Study notes';
+      case 'exam-revision':
+        return 'Exam revision sheet';
+    }
+  };
 
   return (
     <div
@@ -39,6 +77,19 @@ export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
         </div>
 
         <div className="preview-header-right">
+          {onBackToEditor && (
+            <button
+              type="button"
+              className="page-view-btn mobile-edit-btn"
+              onClick={onBackToEditor}
+              title="Return to capture editor"
+              aria-label="Return to editor"
+            >
+              <ChevronLeftIcon size={14} />
+              <span>Edit</span>
+            </button>
+          )}
+
           <button
             type="button"
             className={`page-view-btn ${printLayoutPreview ? 'active' : ''}`}
@@ -51,15 +102,24 @@ export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
           </button>
 
           <span className="mode-indicator-pill">
-            {selectedMode === 'faithful' ? (
-              'Faithful'
-            ) : (
-              <>
-                Study notes
-                {isNotesCustomEdited && <span className="edited-indicator">edited</span>}
-              </>
+            {getPresetLabel()}
+            {(selectedMode === 'notes' || selectedMode === 'exam-revision') && isNotesCustomEdited && (
+              <span className="edited-indicator">edited</span>
             )}
           </span>
+
+          {onOpenExport && hasInput && (
+            <button
+              type="button"
+              className="page-view-btn export-pill-btn mobile-export-btn"
+              onClick={onOpenExport}
+              title="Export PDF"
+              aria-label="Export PDF"
+            >
+              <DownloadIcon size={14} />
+              <span>Export</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -68,9 +128,7 @@ export const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
           <div id="document-print-area" className="document-sheet">
             <div className="document-sheet-header">
               <span className="sheet-title">StudyPDF</span>
-              <span className="sheet-meta">
-                {selectedMode === 'faithful' ? 'Faithful document' : 'Study notes'}
-              </span>
+              <span className="sheet-meta">{getSheetMeta()}</span>
             </div>
 
             <article

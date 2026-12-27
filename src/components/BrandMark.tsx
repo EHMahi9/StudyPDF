@@ -24,7 +24,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
     xmlns="http://www.w3.org/2000/svg"
     className={`brand-mark ${className}`.trim()}
     role={decorative ? undefined : 'img'}
-    aria-label={decorative ? undefined : 'StudyPDF proposed logomark'}
+    aria-label={decorative ? undefined : 'StudyPDF logomark'}
     aria-hidden={decorative ? true : undefined}
   >
     <rect width="40" height="40" rx="11.5" className="brand-mark-tile" />

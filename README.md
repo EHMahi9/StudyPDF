@@ -17,18 +17,18 @@ Students frequently turn to ChatGPT for academic explanations, study guides, cod
 ## Current Status
 
 - **Phase**: `Phase 3: Production PDF Export & Local Storage Integration (Web Application)`
-- **Implementation Status**: Implemented & Automated-Test Verified (53 unit/integration tests passing; 0 linter errors, 3 test-harness parameter warnings; production build passing)
-- **Live Verification**: Vector export and overflow-free wrapping verified in Chromium/headless CDP. Cross-browser verification (Firefox, Safari, mobile) and physical printer testing remain pending.
-- **Architecture Status**: ADR-001 (Option C) is currently **Pending Approval** (Web implementation built; desktop architecture proposed).
-- **Next Milestone**: `Phase 4: Desktop Shell (Tauri 2 — Proposed / Unimplemented), Polish & PWA Enhancements`
+- **Implementation Status**: Implemented (`229` test cases across `19` test files covering storage, collections, tags, trash, backup, vector/text-layer PDF export, study notes, normalization, math, mobile views, and App integration)
+- **Live Verification**: Vector export, selectable Bengali PDF text layer (`NotoSansBengali-Regular.ttf` embedded via jsPDF VFS), and overflow-free wrapping verified in Chromium/headless CDP. Cross-browser (Firefox, Safari) and physical printer testing remain pending.
+- **Platforms**: Web (`vercel.json`) + Capacitor mobile targets (`android/`, `ios/`, `capacitor.config.ts`)
+- **Security**: Hardened KaTeX (`trust: false`, `maxExpand: 200`, `maxSize: 12`), strict DOMPurify allowlist with checkbox-only `<input>` gating, CSP-safe external `public/theme.js` preload, direct `html2canvas` & `jspdf` dependencies.
 
 ### Current Web Implementation (Phase 3)
 - [x] **Primary Vector PDF Export (Web)**: Primary "Save as PDF (Vector)" action utilizing the browser's native HarfBuzz paged-media engine, delivering vector text, properly shaped Bengali conjuncts, and vector KaTeX math output in tested Chromium environments. Cross-browser and physical print verification remain pending.
 - [x] **Pre-Export Guidance Modal**: User-friendly pre-export modal providing 1-step destination guidance ("Save as PDF"), live suggested filename preview (`StudyPDF-[Mode]-[Topic]-[Date].pdf`), and dynamic document title injection.
-- [x] **Fallback Direct Image Export**: Secondary "Download Image PDF" action using dynamic-imported `html2canvas` + `jsPDF` with explicit non-searchable disclaimer for restricted environments (implemented as fallback; awaiting final product acceptance).
-- [x] **Storage Abstraction Layer (`REQ-STO`)**: Decoupled `DocumentStorageAdapter` interface with IndexedDB web adapter and resilient in-memory fallback.
-- [x] **Local History & Privacy Drawer**: Slide-over history drawer with configurable 20-document FIFO limit, granular document deletion, and immediate "Clear All Local Data" purge action.
-- [x] **53 Automated Unit and Integration Tests**: All 53 automated unit and integration tests passing across storage, export, study notes, normalization, math, and App integration (`npm test`). Production build passes cleanly with 0 lint errors (3 test-harness parameter warnings).
+- [x] **Fallback / Searchable Bengali PDF Text Layer**: Dynamic `html2canvas` + `jsPDF` export enhanced with embedded `NotoSansBengali-Regular.ttf` invisible selectable text layer (`src/lib/pdfTextLayer.ts`).
+- [x] **Full Local Library & Mobile UI**: Desktop sidebar, document queue, collections, tags, trash recovery, settings & backup export (`src/lib/backupDelivery.ts`), plus Capacitor-ready mobile views (`MobileLibraryView`, `MobileCollectionsView`, `MobileTagsView`, `MobileSettingsView`).
+- [x] **Storage Abstraction Layer (`REQ-STO`)**: Decoupled `DocumentStorageAdapter` interface with IndexedDB web adapter, safety diagnostics, and resilient in-memory fallback.
+- [x] **229 Automated Test Cases (`19` files)**: Unit and UI integration coverage across storage, library management, export delivery, PDF text layer, study notes, normalization, math, and responsive App views (`npm test`).
 
 ### Architecture & Platform Status
 - **ADR-001 Architecture Recommendation (Option C — Pending Approval)**: Proposed differentiated export strategy (Web: High-Fidelity Vector Print-to-PDF with interactive guidance UI; Desktop: Native direct-to-file save via custom WebView2 `PrintToPdfAsync` in Phase 4). The web portion is implemented; formal stakeholder approval of Option C and authorization for Phase 4 desktop development remain pending.

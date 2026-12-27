@@ -30,8 +30,10 @@ describe('ExportModal Component (REQ-PDF)', () => {
       />
     );
     expect(html).toContain('Export Study Document');
-    expect(html).toContain('Save as Vector PDF');
-    expect(html).toContain('Direct Image PDF');
+    expect(html).toContain('A4 Study Document (PDF)');
+    expect(html).toContain('High-Resolution Image (PNG)');
+    expect(html).toContain('Save PDF');
+    expect(html).toContain('Share PDF');
     expect(html).toContain('Open Print Window');
     expect(html).toContain('StudyPDF-Faithful-Algorithms_101');
   });
@@ -47,10 +49,11 @@ describe('ExportModal Component (REQ-PDF)', () => {
       />
     );
     expect(html).toContain('Print-quality typesetting');
-    expect(html).toContain('Selectable, searchable text');
+    expect(html).toContain('Standard A4 with 18 mm margins');
     expect(html).toContain('Bengali script shaping');
     expect(html).toContain('Sharp KaTeX mathematics');
-    expect(html).toContain('Save as PDF');
+    expect(html).toContain('Save PDF');
+    expect(html).toContain('Share PDF');
   });
 });
 

@@ -49,7 +49,6 @@ export const AboutModal: React.FC<AboutModalProps> = ({ onClose }) => {
         <div className="about-hero">
           <BrandMark size={54} />
           <div className="about-hero-copy">
-            <span className="proposed-label">PROPOSED — UNAPPROVED</span>
             <h2 id="about-modal-title" className="about-title">
               StudyPDF
             </h2>
@@ -109,30 +108,23 @@ export const AboutModal: React.FC<AboutModalProps> = ({ onClose }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="creator-link"
-                title={
-                  link.label === 'LinkedIn'
-                    ? `${link.label} — provisional link, pending confirmation`
-                    : link.label
-                }
+                title={link.label}
               >
                 <span>{link.label}</span>
                 <ExternalLinkIcon size={13} />
               </a>
             ))}
-            <span className="provisional-note">LinkedIn provisional</span>
           </div>
 
           <div className="about-footnote">
-            <span className="proposed-label">Brand direction · PROPOSED — UNAPPROVED</span>
             <p>
-              Logomark, palette, typography, and creator links are exploratory proposals awaiting approval.
-              The optional PDF colophon is off by default and only appears when explicitly enabled.
+              StudyPDF is a local-first academic document formatter. The optional PDF colophon is disabled by default and only included in exports when explicitly selected.
             </p>
           </div>
         </div>
 
         <div className="about-footer">
-          <span>StudyPDF · Web preview</span>
+          <span>StudyPDF · Academic Typesetting</span>
           <button type="button" className="btn-secondary" onClick={onClose}>
             Close
           </button>
